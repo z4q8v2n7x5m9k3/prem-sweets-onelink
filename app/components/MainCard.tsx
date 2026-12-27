@@ -1,0 +1,131 @@
+'use client'
+
+// A OneLink is a page of links first: photos, the logo cut into their edge,
+// and every action within reach on the first screen.
+import Link from 'next/link'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import Logo from './Logo'
+import MenuCard from './MenuCard'
+import { icons } from './icons'
+import { useOpen } from '../lib/open'
+import { ratingAll, site, stores, waLink } from '../data/site'
+
+// each banner is a photo with room for a line of its own; a tap opens what it shows
+const covers = [
+  { img: 'b-patisa', title: ['Kud’s own', 'Patisa'], line: '₹260 for 500 gm', href: '/menu?cat=parampara' },
+  { img: 'b-janipur', title: ['Janipur'], line: 'New store, now open', href: '#janipur' },
+  { img: 'b-winter', title: ['Winter', 'Specials'], line: 'From ₹25 a piece', href: '/menu?cat=single' },
+  { img: 'b-shaadi', title: ['Shaadi', 'Mix'], line: '₹500 a kilo', href: '/menu?cat=specials' },
+  { img: 'b-besan', title: ['Besan', 'Ladoo'], line: '₹240 for 500 gm', href: '/menu?cat=besan' },
+  { img: 'b-gift', title: ['Gift', 'Boxes'], line: 'Plan yours', href: '#gifting' },
+]
+const rise = (i: number) => ({ '--i': i }) as CSSProperties
+
+function saveContact() {
+  const card = [
+    'BEGIN:VCARD', 'VERSION:3.0', 'N:;Prem Sweets;;;', 'FN:Prem Sweets', 'ORG:Prem Sweets',
+    ...site.phones.map((p) => `TEL;TYPE=WORK,VOICE:+${p.e164}`),
+    `URL:${site.website}`,
+    `ADR;TYPE=WORK:;;${stores[0].address.replace(/,/g, '\\,')};;;;India`,
+    'NOTE:Kud patisa and mithai since 1925', 'END:VCARD',
+  ].join('\r\n')
+  const url = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'Prem Sweets.vcf'
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 2000)
+}
+
+export default function MainCard() {
+  const [at, setAt] = useState(0)
+  const [copied, setCopied] = useState(false)
+  const now = useOpen()
+  const swipe = useRef<number | null>(null)
+  const moved = useRef(false)
+  const opened = useRef(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Patisa rests longest, and longer still the first time, while the logo is landing
+    const t = window.setInterval(() => { if (!document.hidden) { opened.current = true; setAt((n) => (n + 1) % covers.length) } }, at ? 3600 : opened.current ? 5000 : 7000)
+    return () => window.clearInterval(t)
+  }, [at])
+
+  const share = async () => {
+    try {
+      if (navigator.share) { await navigator.share({ title: site.name, text: 'Prem Sweets, Kud patisa and mithai since 1925', url: window.location.origin }); return }
+      await navigator.clipboard.writeText(window.location.origin)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch { /* the visitor closed the share sheet */ }
+  }
+
+  const n = covers.length
+  return (
+    <section className="pc" aria-label="Prem Sweets">
+      <div className="pc-quick">
+        <button type="button" onClick={saveContact} aria-label="Save Prem Sweets to your contacts">{icons.save}</button>
+        <button type="button" onClick={share} aria-label="Share Prem Sweets">{icons.share}</button>
+      </div>
+
+      <div
+        className="pc-hero pc-rise"
+        style={rise(1)}
+        onPointerDown={(e) => { swipe.current = e.clientX; moved.current = false }}
+        onClickCapture={(e) => { if (moved.current) { e.preventDefault(); e.stopPropagation() } }}
+        onPointerUp={(e) => {
+          if (swipe.current === null) return
+          const dx = e.clientX - swipe.current
+          swipe.current = null
+          moved.current = Math.abs(dx) > 8
+          if (Math.abs(dx) > 30) setAt((k) => (k + (dx < 0 ? 1 : n - 1)) % n)
+        }}
+        onPointerCancel={() => { swipe.current = null }}
+      >
+        {covers.map((c, i) => {
+          const d = ((i - at + n + 2) % n) - 2
+          return (
+            <Link key={c.img} href={c.href} draggable={false} tabIndex={d === 0 ? 0 : -1} aria-hidden={d !== 0} style={{ '--d': d } as CSSProperties} className={`bn${d === 0 ? ' is-on' : Math.abs(d) > 1 ? ' is-off' : ''}`}>
+              <img src={`/ps/photo/${c.img}.webp`} alt="" loading={i < 2 ? 'eager' : 'lazy'} draggable={false} />
+              <span><b>{c.title.map((t) => <i key={t}>{t}</i>)}</b><em>{c.line}{icons.arrow}</em></span>
+            </Link>
+          )
+        })}
+      </div>
+      <div className="pc-dots pc-rise" style={rise(1)}>
+        {covers.map((c, i) => <button key={c.img} type="button" className={i === at ? 'is-on' : undefined} onClick={() => setAt(i)} aria-label={`Banner ${i + 1} of ${n}`} />)}
+      </div>
+
+      <div className="pc-id">
+        <div className="pc-seal"><h1 className="pc-logo"><span className="sr">Prem Sweets</span><Logo /></h1></div>
+        <div className="pc-say pc-rise" style={rise(1)}>
+          <h2>Prem Sweets</h2>
+          <p>Kud wale, since 1925</p>
+          <div>
+            <a href="#hours" className={now?.open ? 'is-open' : undefined}>{now ? (now.open ? 'Open now' : 'Closed now') : '8 AM to 8 PM'}</a>
+            <a href="#reviews">{icons.google}{ratingAll.toFixed(1)}{icons.star}</a>
+          </div>
+        </div>
+      </div>
+
+      <div className="pc-do pc-rise" style={rise(1)}>
+        <Link href="/menu">{icons.order}Pickup Order</Link>
+        <Link href="/custom">{icons.gift}Custom Order</Link>
+        <Link href="/stores?near=1">{icons.pin}Nearest Store</Link>
+        <a href={`tel:+${site.phones[0].e164}`}>{icons.dial}Call Now</a>
+      </div>
+
+      <MenuCard />
+
+      <nav className="pc-do is-app pc-rise" style={rise(3)} aria-label="Find us online">
+        <a href={site.instagram} target="_blank" rel="noopener noreferrer">{icons.insta}Instagram</a>
+        <a href={waLink('Namaste Prem Sweets, ')} target="_blank" rel="noopener noreferrer">{icons.whatsapp}WhatsApp</a>
+      </nav>
+
+      {copied && <p className="pc-toast" role="status">Link copied</p>}
+    </section>
+  )
+}

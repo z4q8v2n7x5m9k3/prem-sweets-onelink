@@ -1,0 +1,28 @@
+{
+  "name": "prem-sweets-onelink",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3009",
+    "build": "next build",
+    "start": "next start -p 3009",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^5.1.0",
+    "@fontsource/baskervville": "^5.1.0",
+    "@fontsource/cinzel-decorative": "^5.1.0",
+    "@fontsource/noto-serif-devanagari": "^5.1.0",
+    "@fontsource/tinos": "^5.1.0",
+    "next": "^14.2.35",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "typescript": "^5.3.3"
+  },
+  "packageManager": "pnpm@9.15.9"
+}

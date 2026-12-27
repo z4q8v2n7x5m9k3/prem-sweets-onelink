@@ -1,0 +1,14 @@
+/node_modules
+/.next/
+/out/
+.DS_Store
+*.pem
+.env*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# kept on the computer only: raw pictures, working notes and the preview
+/new-images/
+/IMAGE-PROMPTS.md
+/preview-home.jpg
