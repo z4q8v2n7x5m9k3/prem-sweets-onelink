@@ -1,3 +1,4 @@
+import Bt from './Bt'
 import Ic from './Ic'
 import { icons } from './icons'
 import { kmText } from '../lib/near'
@@ -17,8 +18,8 @@ export default function StoreCard({ s, km, nearest }: { s: Store; km?: number; n
       </div>
       <p className="shop-m"><span>{icons.clock}{s.hours}</span><span>{icons.star}{s.rating?.toFixed(1)} on Google</span></p>
       <div className="shop-b">
-        <a className="sb sb-red" href={s.map} target="_blank" rel="noopener noreferrer"><i>{icons.maps}</i>Directions</a>
-        <a className="sb sb-line" href={`tel:+${phone.e164}`}>{icons.dial}Call</a>
+        <Bt w={196} look="red" mark href={s.map} icon={icons.maps}>Directions</Bt>
+        <Bt w={146} side="r" look="line" href={`tel:+${phone.e164}`} icon={icons.dial}>Call</Bt>
       </div>
     </div>
   )

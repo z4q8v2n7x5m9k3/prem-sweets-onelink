@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 // Runs before paint: marks JS as on, and skips the opening when the
 // visitor comes back with the browser's back button.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('ps-look')==='white')d.classList.add('flip')}catch(e){}try{var n=performance.getEntriesByType('navigation')[0];var t=n?n.type:'navigate';if(t==='back_forward'||location.pathname!=='/'){d.classList.add('no-open','is-back')}}catch(e){}})()`
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');d.classList.add('flip');try{if(localStorage.getItem('ps-card')==='white')d.classList.remove('flip')}catch(e){}try{var n=performance.getEntriesByType('navigation')[0];var t=n?n.type:'navigate';if(t==='back_forward'||location.pathname!=='/'){d.classList.add('no-open','is-back')}}catch(e){}})()`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useState, type CSSProperties } from 'react'
-import { icons } from './icons'
+import Bt from './Bt'
+import Ic from './Ic'
 import { categories } from '../data/menu'
 
 const count = categories.reduce((n, c) => n + c.items.length, 0)
@@ -17,12 +18,11 @@ export default function MenuCard() {
     return () => window.clearInterval(t)
   }, [])
   return (
-    <Link className="mc pc-rise" style={{ '--i': 2 } as CSSProperties} href="/menu">
+    <div className="mc pc-rise" style={{ '--i': 2 } as CSSProperties}>
       <span className="mc-bg" aria-hidden="true"><img src="/ps/photo/m-mix.webp" alt="" /></span>
-      <b>The Menu</b>
-      <p>{count} kinds, with prices</p>
-      <span className="sb">Open Menu{icons.next}</span>
+      <Link className="mc-t" href="/menu"><b>The Menu</b><small>{count} kinds, with prices</small></Link>
+      <Bt w={182} href="/menu" icon={<Ic n="book" />}>Open Menu</Bt>
       <span className="mc-art" aria-hidden="true">{art.map((a, i) => <img key={a} src={`/ps/s/${a}.webp`} alt="" className={i === at ? 'is-on' : undefined} />)}</span>
-    </Link>
+    </div>
   )
 }

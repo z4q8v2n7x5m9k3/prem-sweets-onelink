@@ -1,3 +1,4 @@
+import Bt from './Bt'
 import Link from 'next/link'
 import Line from './Line'
 import Reveal from './Reveal'
@@ -27,8 +28,8 @@ export default function Reviews() {
             </ul>
           </div>
           <div className="gr-b">
-            <Link className="sb sb-ghost" href="/reviews"><i>{icons.google}</i>Read Reviews</Link>
-            <Link className="sb" href="/reviews">{icons.review}Write a Review</Link>
+            <Bt w={194} look="ghost" mark href="/reviews" icon={icons.google}>Read Reviews</Bt>
+            <Bt w={194} side="r" href="/reviews" icon={icons.review}>Write Review</Bt>
           </div>
         </Reveal>
       </Section>

@@ -1,3 +1,4 @@
+import Bt from './Bt'
 import Reveal from './Reveal'
 import Section from './Section'
 import { icons } from './icons'
@@ -10,8 +11,8 @@ export default function NewStore() {
         <img src={newStore.photo} alt="Inside the new Prem Sweets store: a long lit counter, cane lamps and the hills of Kud drawn on the wall" width={1180} height={885} loading="lazy" />
         <p>Kud ka swaad, ab Janipur mein.</p>
         <div>
-          <a className="sb" href={newStore.map} target="_blank" rel="noopener noreferrer"><i>{icons.maps}</i>Directions</a>
-          <a className="sb sb-ghost" href={`tel:+${site.phones[0].e164}`}>{icons.dial}Call Now</a>
+          <Bt w={186} mark href={newStore.map} icon={icons.maps}>Directions</Bt>
+          <Bt w={176} side="r" look="ghost" href={`tel:+${site.phones[0].e164}`} icon={icons.dial}>Call Now</Bt>
         </div>
       </Reveal>
     </Section>

@@ -1,5 +1,6 @@
 'use client'
 
+import Bt from './Bt'
 import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import Section from './Section'
@@ -64,7 +65,7 @@ export default function Stores() {
                 <h3>{x.name}{far[x.id] !== undefined ? <em>{kmText(far[x.id])}</em> : null}</h3>
                 <p>{icons.maps}{x.address}</p>
                 <div>
-                  <a className="sb sb-red" href={x.map} target="_blank" rel="noopener noreferrer">Get Directions{icons.next}</a>
+                  <Bt w={186} look="red" mark href={x.map} icon={icons.maps}>Directions</Bt>
                   <a className="fu-i" href={`tel:+${x.phone.e164}`} aria-label={`Call ${x.name}`}>{icons.dial}</a>
                   <a className="fu-i is-wa" href={waLink('Namaste Prem Sweets, ', x.phone.e164)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${x.name}`}>{icons.whatsapp}</a>
                 </div>
@@ -72,7 +73,7 @@ export default function Stores() {
             </article>
           ))}
         </div>
-        <button type="button" className="sb sb-ghost fu-near" disabled={busy} onClick={find}>{icons.pin}{busy ? 'Finding you…' : 'Find Nearest Store'}</button>
+        <Bt className="fu-near" w={246} look="ghost" disabled={busy} onClick={find} icon={icons.pin}>{busy ? 'Finding you…' : 'Find Nearest Store'}</Bt>
         <p className="say" role="status">{say}</p>
       </Reveal>
     </Section>

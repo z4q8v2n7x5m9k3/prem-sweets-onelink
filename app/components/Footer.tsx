@@ -17,9 +17,8 @@ export default function Footer() {
           <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/ps/instagram.png" alt="" width={512} height={512} /></a>
           <a href={site.facebook} style={{ color: '#1877f2' }} target="_blank" rel="noopener noreferrer" aria-label="Facebook">{icons.facebook}</a>
         </div>
-        <img className="foot-sky" src="/ps/story/skyline.webp" alt="" width={868} height={282} loading="lazy" />
-        <p className="foot-v">{icons.veg}100% vegetarian. FSSAI {site.fssai}</p>
         <a className="one" href="https://www.onelink.cards/" target="_blank" rel="noopener noreferrer">Powered by <img src="/ps/onelink.png" alt="OneLink" width={360} height={90} /></a>
+        <div className="foot-pat" aria-hidden="true" />
       </Reveal>
     </footer>
   )

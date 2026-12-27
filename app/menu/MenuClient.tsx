@@ -2,10 +2,12 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import Bt from '../components/Bt'
 import Count from '../components/Count'
 import PageHead from '../components/PageHead'
 import { icons } from '../components/icons'
 import { categories, packed, photo, rupee, type Item } from '../data/menu'
+import { waLink } from '../data/site'
 import { useCart } from '../lib/cart'
 
 function Row({ item }: { item: Item }) {
@@ -82,10 +84,42 @@ export default function MenuClient() {
   }, [active])
 
   const pick = (id: string) => {
-    setSheet(false)
     setActive(id)
-    if (q) { setQ(''); window.setTimeout(() => go(id, 'instant' as ScrollBehavior), 60) } else go(id, 'smooth')
+    if (q) { setQ(''); window.setTimeout(() => go(id, 'instant' as ScrollBehavior), 60); return }
+    const far = Math.abs(document.getElementById(id)?.getBoundingClientRect().top ?? 0) > 1600
+    go(id, (far ? 'instant' : 'smooth') as ScrollBehavior)
   }
+
+  // The list of categories is a step of its own: the phone's back button closes it and stays on the menu.
+  const then = useRef<(() => void) | null>(null)
+  const open = () => {
+    window.history.scrollRestoration = 'manual'
+    window.history.pushState(null, '', window.location.href)
+    setSheet(true)
+  }
+  const close = (next?: () => void) => {
+    then.current = next ?? null
+    setSheet(false)
+    window.history.back()
+  }
+  useEffect(() => {
+    if (!sheet) return
+    const back = () => {
+      setSheet(false)
+      const next = then.current
+      then.current = null
+      window.setTimeout(() => { next?.(); window.history.scrollRestoration = 'auto' }, 0)
+    }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') window.history.back() }
+    window.addEventListener('popstate', back, { once: true })
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [sheet])
+
+  // with nothing picked yet, an order starts as a chat with the shop
+  const order = (w: number, inSheet?: boolean) => (
+    <Bt className="pi-now" w={w} side="r" look="red" replace={inSheet} icon={icons.ladoo} href={cart.count > 0 ? '/order' : waLink('Namaste Prem Sweets, I want to order mithai: ')}>Order Now</Bt>
+  )
 
   return (
     <main className="ps pi pi-menu">
@@ -119,31 +153,31 @@ export default function MenuClient() {
       </div>
 
       <div className="pi-dock">
-        <button type="button" className="ct" onClick={() => setSheet(true)}>
-          {icons.book}
-          Categories
-        </button>
+        <Bt className="ct" w={180} onClick={open} icon={icons.book}>Categories</Bt>
         {cart.count > 0 && <Link className="cb" href="/order"><p>{cart.count} {cart.count === 1 ? 'item' : 'items'}<strong>{rupee(cart.total)}</strong></p><span>Checkout{icons.next}</span></Link>}
+        {cart.count === 0 && order(222)}
       </div>
 
-      {sheet && (
-        <div className="pi-sheet" role="dialog" aria-modal="true" aria-label="All categories" onClick={() => setSheet(false)}>
-          <div className="pi-sheet-card" onClick={(e) => e.stopPropagation()}>
-            <div className="pi-sheet-top">
-              <h2>All categories</h2>
-              <button type="button" className="ps-round" onClick={() => setSheet(false)} aria-label="Close">{icons.close}</button>
-            </div>
-            <div className="pi-cats">
-              {categories.map((c) => (
-                <button key={c.id} type="button" className={active === c.id ? 'is-on' : undefined} onClick={() => pick(c.id)}>
-                  <img src={c.cover} alt="" /><b>{c.title}</b><em>{c.items.length}</em>
-                </button>
-              ))}
-              <Link className="is-custom" href="/custom"><img src="/ps/s/shaadi-mix.webp" alt="" /><b>Custom Order</b>{icons.next}</Link>
-            </div>
+      <div className={`pi-sheet${sheet ? ' is-open' : ''}`} role="dialog" aria-modal="true" aria-label="All categories" onClick={() => close()}>
+        <div className="pi-sheet-card" onClick={(e) => e.stopPropagation()}>
+          <div className="pi-sheet-top">
+            <h2>Categories</h2>
+            <p>Tap a mithai to see its price</p>
+          </div>
+          <div className="pi-cats">
+            {categories.map((c) => (
+              <button key={c.id} type="button" className={active === c.id ? 'is-on' : undefined} onClick={() => close(() => pick(c.id))}>
+                <img src={c.cover} alt="" decoding="async" /><b>{c.title}</b>
+              </button>
+            ))}
+            <Link href="/custom" replace><img src="/ps/s/shaadi-mix.webp" alt="" decoding="async" /><b>Custom Order</b></Link>
+          </div>
+          <div className="pi-sheet-end">
+            <Bt w={166} look="line" onClick={() => close()} icon={icons.close}>Close</Bt>
+            {order(236, true)}
           </div>
         </div>
-      )}
+      </div>
     </main>
   )
 }

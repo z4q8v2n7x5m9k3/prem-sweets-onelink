@@ -1,3 +1,4 @@
+import Bt from './components/Bt'
 import Link from 'next/link'
 import BackToTop from './components/BackToTop'
 import Favourites from './components/Favourites'
@@ -35,7 +36,7 @@ export default function Home() {
                 <Link key={cat} href={`/menu?cat=${cat}`}><img src={`/ps/photo/${img}.webp`} alt="" loading="lazy" /><b>{name}</b></Link>
               ))}
             </div>
-            <Link className="sb kd-all" href="/menu">See Full Menu{icons.next}</Link>
+            <Bt className="kd-all" w={204} href="/menu" icon={icons.kaju}>See Full Menu</Bt>
           </Reveal>
         </Section>
 

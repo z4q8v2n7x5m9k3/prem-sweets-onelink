@@ -1,3 +1,4 @@
+import Bt from '../components/Bt'
 import type { Metadata } from 'next'
 import { Back } from '../components/PageHead'
 import PageTop from '../components/PageTop'
@@ -22,8 +23,8 @@ export default function Page() {
             <h3>{s.name}<small className="n">{s.rating?.toFixed(1)}</small></h3>
             <p className="shop-m" style={{ justifyContent: 'space-between' }}><Stars rating={s.rating ?? 0} /><span>{s.reviews} reviews</span></p>
             <div className="shop-b">
-              <a className="sb sb-red" href={writeReview(s)} target="_blank" rel="noopener noreferrer">{icons.review}Write Review</a>
-              <a className="sb sb-line" href={s.map} target="_blank" rel="noopener noreferrer">Read All</a>
+              <Bt w={196} look="red" href={writeReview(s)} icon={icons.review}>Write Review</Bt>
+              <Bt w={150} side="r" look="line" mark href={s.map} icon={icons.google}>Read All</Bt>
             </div>
           </article>
         ))}

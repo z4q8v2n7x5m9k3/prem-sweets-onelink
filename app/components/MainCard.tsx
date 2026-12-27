@@ -4,6 +4,8 @@
 // and every action within reach on the first screen.
 import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import Bt from './Bt'
+import Ic from './Ic'
 import Logo from './Logo'
 import MenuCard from './MenuCard'
 import { icons } from './icons'
@@ -71,7 +73,7 @@ export default function MainCard() {
     d.style.setProperty('--fy', `${r.top + r.height / 2}px`)
     const swap = () => {
       const on = d.classList.toggle('flip')
-      try { localStorage.setItem('ps-look', on ? 'white' : 'red') } catch { /* private window */ }
+      try { localStorage.setItem('ps-card', on ? 'red' : 'white') } catch { /* private window */ }
     }
     const doc = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } }
     if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); return }
@@ -117,29 +119,29 @@ export default function MainCard() {
       </div>
 
       <div className="pc-id">
-        <div className="pc-seal"><h1 className="pc-logo"><span className="sr">Prem Sweets</span><Logo /></h1></div>
+        <div className="pc-seal"><h1 className="pc-logo"><span className="sr">Prem Sweets</span><Logo ink /></h1></div>
         <div className="pc-say pc-rise" style={rise(1)}>
           <h2>Prem Sweets</h2>
           <p>Kud wale, since 1925</p>
-          <div>
-            <a href="#hours" className={now?.open ? 'is-open' : undefined}>{now ? (now.open ? 'Open now' : 'Closed now') : '8 AM to 8 PM'}</a>
-            <a href="#reviews">{icons.google}{ratingAll.toFixed(1)}{icons.star}</a>
-          </div>
+          <nav className="pc-st" aria-label="Hours and rating">
+            <Bt small look="line" w={206} href="#hours" icon={icons.clock} className={now?.open ? 'is-open' : ''}>{now ? (now.open ? 'Open now' : 'Closed now') : '8 AM to 8 PM'}</Bt>
+            <Bt small look="line" w={158} href="#reviews" icon={icons.google} mark>{ratingAll.toFixed(1)}{icons.star}</Bt>
+          </nav>
         </div>
       </div>
 
       <div className="pc-do pc-rise" style={rise(1)}>
-        <Link href="/menu">{icons.order}Pickup Order</Link>
-        <Link href="/custom">{icons.gift}Custom Order</Link>
-        <Link href="/stores?near=1">{icons.pin}Nearest Store</Link>
-        <a href={`tel:+${site.phones[0].e164}`}>{icons.dial}Call Now</a>
+        <Bt w={196} href="/menu" icon={<Ic n="order" />}>Pickup Order</Bt>
+        <Bt w={196} side="r" href="/custom" icon={<Ic n="gift" />}>Custom Order</Bt>
+        <Bt w={196} href="/stores?near=1" icon={<Ic n="map" />}>Nearest Store</Bt>
+        <Bt w={196} side="r" href={`tel:+${site.phones[0].e164}`} icon={<Ic n="phone" />}>Call Now</Bt>
       </div>
 
       <MenuCard />
 
       <nav className="pc-do is-app pc-rise" style={rise(3)} aria-label="Find us online">
-        <a href={site.instagram} target="_blank" rel="noopener noreferrer">{icons.insta}Instagram</a>
-        <a href={waLink('Namaste Prem Sweets, ')} target="_blank" rel="noopener noreferrer">{icons.whatsapp}WhatsApp</a>
+        <Bt w={196} mark href={site.instagram} icon={<img src="/ps/instagram.png" alt="" />}>Instagram</Bt>
+        <Bt w={196} side="r" mark href={waLink('Namaste Prem Sweets, ')} icon={<span className="wa">{icons.whatsapp}</span>}>WhatsApp</Bt>
       </nav>
 
       {copied && <p className="pc-toast" role="status">Link copied</p>}

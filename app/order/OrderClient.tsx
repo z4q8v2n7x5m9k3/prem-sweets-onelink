@@ -1,5 +1,6 @@
 'use client'
 
+import Bt from '../components/Bt'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import Count from '../components/Count'
@@ -68,7 +69,7 @@ export default function OrderClient() {
           <div className="ps-card pi-empty">
             <img src="/ps/s/gujiya.webp" alt="" />
             <p>Your box is empty</p>
-            <Link className="sb sb-red" href="/menu" replace>Pick Some Mithai</Link>
+            <Bt w={230} look="red" href="/menu" replace icon={icons.ladoo}>Pick Some Mithai</Bt>
           </div>
         </div>
       </main>

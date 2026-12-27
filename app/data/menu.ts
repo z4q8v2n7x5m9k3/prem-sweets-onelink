@@ -30,7 +30,7 @@ export const categories: Category[] = [
     title: 'Parampara',
     blurb: 'The timeless flavours of Kud',
     tone: 'red',
-    cover: art('patisa'),
+    cover: art('khoya-chocolate'),
     items: [
       { id: 'patisa', name: "Kud's Patisa", art: art('patisa'), variants: kg(520, 260), note: 'Golden . Grainy . Gorgeous.' },
       { id: 'khoya-chocolate', name: 'Khoya Chocolate', art: art('khoya-chocolate'), variants: kg(560, 280) },
@@ -90,7 +90,7 @@ export const categories: Category[] = [
     cover: art('besan-laddu'),
     items: [
       { id: 'ladoo-besan', name: 'Ladoo Besan', art: art('besan-laddu'), variants: kg(480, 240) },
-      { id: 'ladoo-motichoor', name: 'Ladoo Motichoor', variants: kg(480, 240) },
+      { id: 'ladoo-motichoor', name: 'Ladoo Motichoor', art: art('motichoor'), variants: kg(480, 240) },
     ],
   },
   {
@@ -119,7 +119,7 @@ export const categories: Category[] = [
     cover: '/ps/s/shaadi-mix.webp',
     items: [
       { id: 'shaadi-mix', name: 'Shaadi Mix Sweets', art: art('shaadi-mix'), variants: kg(500, 250) },
-      { id: 'sugar-free-motichoor', name: 'Sugar Free Ladoo Motichoor', variants: kg(500, 250) },
+      { id: 'sugar-free-motichoor', name: 'Sugar Free Ladoo Motichoor', art: art('motichoor'), variants: kg(500, 250) },
     ],
   },
   {
