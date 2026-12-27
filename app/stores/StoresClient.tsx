@@ -36,7 +36,7 @@ export default function StoresClient() {
           <div className="shop-t"><Ic n="prem-nagar" /><div><h3>{newStore.name}</h3><p>Janipur, Jammu</p></div></div>
           <div className="shop-b">
             <a className="sb sb-red" href={newStore.map} target="_blank" rel="noopener noreferrer"><i>{icons.maps}</i>Directions</a>
-            <a className="sb sb-line" href={`tel:+${site.phones[0].e164}`}><Ic n="phone" />Call</a>
+            <a className="sb sb-line" href={`tel:+${site.phones[0].e164}`}>{icons.dial}Call</a>
           </div>
         </div>
         <Back />

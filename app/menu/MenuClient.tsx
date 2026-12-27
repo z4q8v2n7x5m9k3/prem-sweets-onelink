@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Count from '../components/Count'
-import Ic from '../components/Ic'
 import PageHead from '../components/PageHead'
 import { icons } from '../components/icons'
 import { categories, packed, photo, rupee, type Item } from '../data/menu'
@@ -121,7 +120,7 @@ export default function MenuClient() {
 
       <div className="pi-dock">
         <button type="button" className="ct" onClick={() => setSheet(true)}>
-          <Ic n="book" />
+          {icons.book}
           Categories
         </button>
         {cart.count > 0 && <Link className="cb" href="/order"><p>{cart.count} {cart.count === 1 ? 'item' : 'items'}<strong>{rupee(cart.total)}</strong></p><span>Checkout{icons.next}</span></Link>}

@@ -50,7 +50,7 @@ export default function MainCard() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     // Patisa rests longest, and longer still the first time, while the logo is landing
-    const t = window.setInterval(() => { if (!document.hidden) { opened.current = true; setAt((n) => (n + 1) % covers.length) } }, at ? 3600 : opened.current ? 5000 : 7000)
+    const t = window.setInterval(() => { if (!document.hidden) { opened.current = true; setAt((n) => (n + 1) % covers.length) } }, at ? 3600 : opened.current ? 5000 : 8000)
     return () => window.clearInterval(t)
   }, [at])
 

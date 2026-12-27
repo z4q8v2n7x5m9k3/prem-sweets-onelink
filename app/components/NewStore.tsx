@@ -1,4 +1,3 @@
-import Ic from './Ic'
 import Reveal from './Reveal'
 import Section from './Section'
 import { icons } from './icons'
@@ -12,7 +11,7 @@ export default function NewStore() {
         <p>Kud ka swaad, ab Janipur mein.</p>
         <div>
           <a className="sb" href={newStore.map} target="_blank" rel="noopener noreferrer"><i>{icons.maps}</i>Directions</a>
-          <a className="sb sb-ghost" href={`tel:+${site.phones[0].e164}`}><Ic n="phone" />Call Now</a>
+          <a className="sb sb-ghost" href={`tel:+${site.phones[0].e164}`}>{icons.dial}Call Now</a>
         </div>
       </Reveal>
     </Section>

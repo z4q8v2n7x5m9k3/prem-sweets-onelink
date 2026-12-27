@@ -13,7 +13,6 @@ import Reveal from './components/Reveal'
 import Reviews from './components/Reviews'
 import Section from './components/Section'
 import Stores from './components/Stores'
-import Duo from './components/Duo'
 import { kinds } from './data/menu'
 
 const why = [['line/ghee', 'Pure desi ghee', 'For that deep aroma'], ['emblem-white', 'Made by hand', 'Stirred in a kadai'], ['line/kud', 'Since 1925', 'From Kud, Jammu'], ['line/veg', '100% vegetarian', 'Every single sweet']]
@@ -77,7 +76,7 @@ export default function Home() {
         <Line />
         <Section title="Why Prem Sweets">
           <Reveal className="wy">
-            {why.map(([img, t, d]) => <p key={t}><Duo src={img} /><b>{t}</b>{d}</p>)}
+            {why.map(([img, t, d]) => <p key={t}><img src={`/ps/${img}.webp`} alt="" loading="lazy" /><b>{t}</b>{d}</p>)}
             <img className="wy-box" src="/ps/photo/x-patisa.webp" alt="An open Prem Sweets box full of patisa" loading="lazy" />
           </Reveal>
         </Section>

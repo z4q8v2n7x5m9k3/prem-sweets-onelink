@@ -18,7 +18,7 @@ export default function StoreCard({ s, km, nearest }: { s: Store; km?: number; n
       <p className="shop-m"><span>{icons.clock}{s.hours}</span><span>{icons.star}{s.rating?.toFixed(1)} on Google</span></p>
       <div className="shop-b">
         <a className="sb sb-red" href={s.map} target="_blank" rel="noopener noreferrer"><i>{icons.maps}</i>Directions</a>
-        <a className="sb sb-line" href={`tel:+${phone.e164}`}><Ic n="phone" />Call</a>
+        <a className="sb sb-line" href={`tel:+${phone.e164}`}>{icons.dial}Call</a>
       </div>
     </div>
   )

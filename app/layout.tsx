@@ -5,6 +5,7 @@ import '@fontsource/baskervville/latin-500.css'
 import '@fontsource/baskervville/latin-600.css'
 import './globals.css'
 import { site } from './data/site'
+import Motion from './components/Motion'
 import Tap from './components/Tap'
 import { CartProvider } from './lib/cart'
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CartProvider>{children}</CartProvider>
         <Tap />
+        <Motion />
       </body>
     </html>
   )

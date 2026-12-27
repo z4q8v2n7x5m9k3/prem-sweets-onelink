@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Ic from './Ic'
 import Line from './Line'
 import Reveal from './Reveal'
 import Section from './Section'
@@ -29,7 +28,7 @@ export default function Reviews() {
           </div>
           <div className="gr-b">
             <Link className="sb sb-ghost" href="/reviews"><i>{icons.google}</i>Read Reviews</Link>
-            <Link className="sb" href="/reviews"><Ic n="star" />Write a Review</Link>
+            <Link className="sb" href="/reviews">{icons.review}Write a Review</Link>
           </div>
         </Reveal>
       </Section>
