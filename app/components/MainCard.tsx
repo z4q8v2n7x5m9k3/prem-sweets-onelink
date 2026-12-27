@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import Bt from './Bt'
 import Ic from './Ic'
 import Logo from './Logo'
-import MenuCard from './MenuCard'
+import Square from './Square'
 import { icons } from './icons'
 import { useOpen } from '../lib/open'
 import { ratingAll, site, stores, waLink } from '../data/site'
@@ -123,10 +123,10 @@ export default function MainCard() {
         <div className="pc-say pc-rise" style={rise(1)}>
           <h2>Prem Sweets</h2>
           <p>Kud wale, since 1925</p>
-          <nav className="pc-st" aria-label="Hours and rating">
-            <Bt small look="line" w={206} href="#hours" icon={icons.clock} className={now?.open ? 'is-open' : ''}>{now ? (now.open ? 'Open now' : 'Closed now') : '8 AM to 8 PM'}</Bt>
-            <Bt small look="line" w={158} href="#reviews" icon={icons.google} mark>{ratingAll.toFixed(1)}{icons.star}</Bt>
-          </nav>
+          <div>
+            <a href="#hours" className={now?.open ? 'is-open' : undefined}>{now ? (now.open ? 'Open now' : 'Closed now') : '8 AM to 8 PM'}</a>
+            <a href="#reviews">{icons.google}{ratingAll.toFixed(1)}{icons.star}</a>
+          </div>
         </div>
       </div>
 
@@ -134,14 +134,14 @@ export default function MainCard() {
         <Bt w={196} href="/menu" icon={<Ic n="order" />}>Pickup Order</Bt>
         <Bt w={196} side="r" href="/custom" icon={<Ic n="gift" />}>Custom Order</Bt>
         <Bt w={196} href="/stores?near=1" icon={<Ic n="map" />}>Nearest Store</Bt>
-        <Bt w={196} side="r" href={`tel:+${site.phones[0].e164}`} icon={<Ic n="phone" />}>Call Now</Bt>
+        <Bt w={196} side="r" mark href="/reviews" icon={icons.google}>Google Reviews</Bt>
       </div>
 
-      <MenuCard />
+      <Square />
 
-      <nav className="pc-do is-app pc-rise" style={rise(3)} aria-label="Find us online">
-        <Bt w={196} mark href={site.instagram} icon={<img src="/ps/instagram.png" alt="" />}>Instagram</Bt>
-        <Bt w={196} side="r" mark href={waLink('Namaste Prem Sweets, ')} icon={<span className="wa">{icons.whatsapp}</span>}>WhatsApp</Bt>
+      <nav className="pc-do is-app pc-rise" style={rise(3)} aria-label="Talk to us">
+        <Bt w={196} className="bt-whats" href={waLink('Namaste Prem Sweets, ')} icon={icons.whatsapp}><span>WhatsApp<small>Chat with us</small></span></Bt>
+        <Bt w={196} side="r" href={`tel:+${site.phones[0].e164}`} icon={<Ic n="phone" />}><span>Call Now<small>8 AM to 8 PM</small></span></Bt>
       </nav>
 
       {copied && <p className="pc-toast" role="status">Link copied</p>}

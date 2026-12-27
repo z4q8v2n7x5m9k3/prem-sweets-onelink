@@ -69,7 +69,7 @@ export default function OrderClient() {
           <div className="ps-card pi-empty">
             <img src="/ps/s/gujiya.webp" alt="" />
             <p>Your box is empty</p>
-            <Bt w={230} look="red" href="/menu" replace icon={icons.ladoo}>Pick Some Mithai</Bt>
+            <Bt w={230} look="red" href="/menu" replace icon={<Ic n="order" />}>Pick Some Mithai</Bt>
           </div>
         </div>
       </main>

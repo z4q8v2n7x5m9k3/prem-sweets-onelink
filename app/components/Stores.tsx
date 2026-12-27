@@ -1,5 +1,6 @@
 'use client'
 
+import Ic from './Ic'
 import Bt from './Bt'
 import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
@@ -65,15 +66,15 @@ export default function Stores() {
                 <h3>{x.name}{far[x.id] !== undefined ? <em>{kmText(far[x.id])}</em> : null}</h3>
                 <p>{icons.maps}{x.address}</p>
                 <div>
-                  <Bt w={186} look="red" mark href={x.map} icon={icons.maps}>Directions</Bt>
-                  <a className="fu-i" href={`tel:+${x.phone.e164}`} aria-label={`Call ${x.name}`}>{icons.dial}</a>
+                  <Bt w={186} look="red" href={x.map} icon={<Ic n="near" />}>Directions</Bt>
+                  <a className="fu-i" href={`tel:+${x.phone.e164}`} aria-label={`Call ${x.name}`}><Ic n="phone" /></a>
                   <a className="fu-i is-wa" href={waLink('Namaste Prem Sweets, ', x.phone.e164)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${x.name}`}>{icons.whatsapp}</a>
                 </div>
               </div>
             </article>
           ))}
         </div>
-        <Bt className="fu-near" w={246} look="ghost" disabled={busy} onClick={find} icon={icons.pin}>{busy ? 'Finding you…' : 'Find Nearest Store'}</Bt>
+        <Bt className="fu-near" w={246} look="dark" disabled={busy} onClick={find} icon={<Ic n="map" />}>{busy ? 'Finding you…' : 'Find Nearest Store'}</Bt>
         <p className="say" role="status">{say}</p>
       </Reveal>
     </Section>

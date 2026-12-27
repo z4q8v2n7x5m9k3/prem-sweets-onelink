@@ -1,5 +1,6 @@
 'use client'
 
+import Ic from './Ic'
 import Bt from './Bt'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
@@ -121,7 +122,7 @@ export default function Favourites() {
         <p key={p.img}><b>{p.name}</b>{p.price}</p>
         <button type="button" onClick={() => ctl.current.go(1)} aria-label="Next">{icons.arrow}</button>
       </div>
-      <Bt w={186} href={`/menu?cat=${p.cat}`} icon={icons.ladoo}>Order Now</Bt>
+      <Bt w={186} href={`/menu?cat=${p.cat}`} icon={<Ic n="order" />}>Order Now</Bt>
     </div>
   )
 }

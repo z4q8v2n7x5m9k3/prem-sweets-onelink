@@ -4,13 +4,13 @@ import { useId, type CSSProperties, type ReactNode } from 'react'
 // The Prem Sweets button. As the banner bends around the logo, the button bends around its own round icon,
 // which sits outside it. w is the width in design units; side is where the icon sits.
 type Props = {
-  children: ReactNode; icon: ReactNode; w: number; side?: 'l' | 'r'; look?: 'cream' | 'red' | 'ghost' | 'line'
-  mark?: boolean; small?: boolean; href?: string; replace?: boolean; onClick?: () => void; disabled?: boolean; className?: string
+  children: ReactNode; icon: ReactNode; w: number; side?: 'l' | 'r'; look?: 'cream' | 'red' | 'dark' | 'white'
+  mark?: boolean; href?: string; replace?: boolean; onClick?: () => void; disabled?: boolean; className?: string
 }
 
-export default function Bt({ children, icon, w, side = 'l', look = 'cream', mark, small, href, replace, onClick, disabled, className = '' }: Props) {
+export default function Bt({ children, icon, w, side = 'l', look = 'cream', mark, href, replace, onClick, disabled, className = '' }: Props) {
   const id = `b${useId().replace(/:/g, '')}`
-  const cls = `bt is-${look} is-${side}${mark ? ' is-mark' : ''}${small ? ' is-small' : ''} ${className}`.trim()
+  const cls = `bt is-${look} is-${side}${mark ? ' is-mark' : ''} ${className}`.trim()
   const style = { '--bw': w } as CSSProperties
   const e = w - 24
   const inner = (
@@ -27,7 +27,7 @@ export default function Bt({ children, icon, w, side = 'l', look = 'cream', mark
     </>
   )
   if (!href) return <button type="button" className={cls} style={style} onClick={onClick} disabled={disabled}>{inner}</button>
-  if (href.startsWith('/')) return <Link className={cls} style={style} href={href} replace={replace}>{inner}</Link>
+  if (href.startsWith('/')) return <Link className={cls} style={style} href={href} replace={replace} data-replace={replace ? '' : undefined}>{inner}</Link>
   const out = href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   return <a className={cls} style={style} href={href} {...out}>{inner}</a>
 }

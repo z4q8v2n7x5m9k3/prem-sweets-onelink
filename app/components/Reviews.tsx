@@ -1,3 +1,4 @@
+import Ic from './Ic'
 import Bt from './Bt'
 import Link from 'next/link'
 import Line from './Line'
@@ -28,8 +29,8 @@ export default function Reviews() {
             </ul>
           </div>
           <div className="gr-b">
-            <Bt w={194} look="ghost" mark href="/reviews" icon={icons.google}>Read Reviews</Bt>
-            <Bt w={194} side="r" href="/reviews" icon={icons.review}>Write Review</Bt>
+            <Bt w={193} look="dark" mark href="/reviews" icon={icons.google}>Read Reviews</Bt>
+            <Bt w={193} side="r" href="/reviews" icon={<Ic n="star" />}>Write Review</Bt>
           </div>
         </Reveal>
       </Section>

@@ -168,7 +168,7 @@ export const photo: Record<string, string | undefined> = {
 
 // menu section, name, drawing, photo
 export const kinds = [
-  ['parampara', 'Patisa', 'patisa', 'k-patisa'],
+  ['parampara', 'Patisa', 'patisa-first', 'k-patisa'],
   ['besan', 'Ladoo', 'besan-laddu', 'x-ladoo'],
   ['barfi', 'Barfi', 'pista-barfi', 'k-barfi'],
   ['milk-bengali', 'Bengali', 'small-rasgulla', 'k-rasgulla'],

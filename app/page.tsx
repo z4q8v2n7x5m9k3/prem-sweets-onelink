@@ -1,3 +1,4 @@
+import Ic from './components/Ic'
 import Bt from './components/Bt'
 import Link from 'next/link'
 import BackToTop from './components/BackToTop'
@@ -5,7 +6,6 @@ import Favourites from './components/Favourites'
 import Footer from './components/Footer'
 import Gifts from './components/Gifts'
 import Hours from './components/Hours'
-import { icons } from './components/icons'
 import Line from './components/Line'
 import Loader from './components/Loader'
 import MainCard from './components/MainCard'
@@ -16,7 +16,9 @@ import Section from './components/Section'
 import Stores from './components/Stores'
 import { kinds } from './data/menu'
 
+// each reason: its photo, its drawing, its words
 const why = [['line/ghee', 'Pure desi ghee', 'For that deep aroma'], ['emblem-white', 'Made by hand', 'Stirred in a kadai'], ['line/kud', 'Since 1925', 'From Kud, Jammu'], ['line/veg', '100% vegetarian', 'Every single sweet']]
+
 export default function Home() {
   return (
     <>
@@ -32,11 +34,11 @@ export default function Home() {
           </Reveal>
           <Reveal>
             <div className="kd">
-              {kinds.map(([cat, name, , img]) => (
-                <Link key={cat} href={`/menu?cat=${cat}`}><img src={`/ps/photo/${img}.webp`} alt="" loading="lazy" /><b>{name}</b></Link>
+              {kinds.map(([cat, name, img]) => (
+                <Link key={cat} href={`/menu?cat=${cat}`}><img src={`/ps/s/${img}.webp`} alt="" loading="lazy" /><b>{name}</b></Link>
               ))}
             </div>
-            <Bt className="kd-all" w={204} href="/menu" icon={icons.kaju}>See Full Menu</Bt>
+            <Bt className="kd-all" w={204} href="/menu" icon={<Ic n="book" />}>See Full Menu</Bt>
           </Reveal>
         </Section>
 
@@ -75,7 +77,7 @@ export default function Home() {
         </Section>
 
         <Line />
-        <Section title="Why Prem Sweets">
+        <Section title="Why Prem Sweets" id="why">
           <Reveal className="wy">
             {why.map(([img, t, d]) => <p key={t}><img src={`/ps/${img}.webp`} alt="" loading="lazy" /><b>{t}</b>{d}</p>)}
             <img className="wy-box" src="/ps/photo/x-patisa.webp" alt="An open Prem Sweets box full of patisa" loading="lazy" />

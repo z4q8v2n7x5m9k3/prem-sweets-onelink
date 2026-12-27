@@ -1,5 +1,6 @@
 'use client'
 
+import Ic from '../components/Ic'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Bt from '../components/Bt'
@@ -118,7 +119,7 @@ export default function MenuClient() {
 
   // with nothing picked yet, an order starts as a chat with the shop
   const order = (w: number, inSheet?: boolean) => (
-    <Bt className="pi-now" w={w} side="r" look="red" replace={inSheet} icon={icons.ladoo} href={cart.count > 0 ? '/order' : waLink('Namaste Prem Sweets, I want to order mithai: ')}>Order Now</Bt>
+    <Bt className="pi-now" w={w} side="r" look="red" replace={inSheet} icon={<Ic n="order" />} href={cart.count > 0 ? '/order' : waLink('Namaste Prem Sweets, I want to order mithai: ')}>Order Now</Bt>
   )
 
   return (
@@ -153,7 +154,7 @@ export default function MenuClient() {
       </div>
 
       <div className="pi-dock">
-        <Bt className="ct" w={180} onClick={open} icon={icons.book}>Categories</Bt>
+        <Bt className="ct" w={180} onClick={open} icon={<Ic n="prem-nagar" />}>Categories</Bt>
         {cart.count > 0 && <Link className="cb" href="/order"><p>{cart.count} {cart.count === 1 ? 'item' : 'items'}<strong>{rupee(cart.total)}</strong></p><span>Checkout{icons.next}</span></Link>}
         {cart.count === 0 && order(222)}
       </div>
@@ -170,10 +171,10 @@ export default function MenuClient() {
                 <img src={c.cover} alt="" decoding="async" /><b>{c.title}</b>
               </button>
             ))}
-            <Link href="/custom" replace><img src="/ps/s/shaadi-mix.webp" alt="" decoding="async" /><b>Custom Order</b></Link>
+            <Link href="/custom" replace data-replace=""><img src="/ps/s/shaadi-mix.webp" alt="" decoding="async" /><b>Custom Order</b></Link>
           </div>
           <div className="pi-sheet-end">
-            <Bt w={166} look="line" onClick={() => close()} icon={icons.close}>Close</Bt>
+            <Bt w={166} look="white" className="is-x" onClick={() => close()} icon={icons.close}>Close</Bt>
             {order(236, true)}
           </div>
         </div>

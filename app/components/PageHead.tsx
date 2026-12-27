@@ -4,7 +4,7 @@ import { icons } from './icons'
 // Back replaces the page, so the phone's own back button does not walk through
 // the inner page again after coming home.
 export function Back({ to = '/' }: { to?: string }) {
-  return <Link href={to} replace className="bk">{icons.back}Back</Link>
+  return <Link href={to} replace data-replace className="bk">{icons.back}Back</Link>
 }
 
 // The bar on the menu and the checkout.

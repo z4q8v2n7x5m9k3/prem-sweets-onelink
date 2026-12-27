@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 // Every press answers at once: a soft circle opens from under the finger and fades. It is added to the
 // pressed thing and taken away again, so no button needs to know about it.
-const sweets = '.kd a, .fv-ring a, .cu-pick button, .pi-item, .pi-cats button, .pi-cats a'
+const sweets = '.bt, .sq a, .kd a, .fv-ring a, .cu-pick button, .pi-item, .pi-cats button, .pi-cats a'
 
 export default function Tap() {
   useEffect(() => {
