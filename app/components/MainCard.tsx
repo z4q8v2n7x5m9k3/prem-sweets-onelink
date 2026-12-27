@@ -3,7 +3,7 @@
 // A OneLink is a page of links first: photos, the logo cut into their edge,
 // and every action within reach on the first screen.
 import Link from 'next/link'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import Logo from './Logo'
 import MenuCard from './MenuCard'
 import { icons } from './icons'
@@ -63,10 +63,27 @@ export default function MainCard() {
     } catch { /* the visitor closed the share sheet */ }
   }
 
+  // the two looks change places, opening like a circle from the button
+  const flip = (e: MouseEvent<HTMLButtonElement>) => {
+    const d = document.documentElement
+    const r = e.currentTarget.getBoundingClientRect()
+    d.style.setProperty('--fx', `${r.left + r.width / 2}px`)
+    d.style.setProperty('--fy', `${r.top + r.height / 2}px`)
+    const swap = () => {
+      const on = d.classList.toggle('flip')
+      try { localStorage.setItem('ps-look', on ? 'white' : 'red') } catch { /* private window */ }
+    }
+    const doc = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } }
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(); return }
+    d.classList.add('is-flipping')
+    doc.startViewTransition(swap).finished.catch(() => undefined).then(() => d.classList.remove('is-flipping'))
+  }
+
   const n = covers.length
   return (
     <section className="pc" aria-label="Prem Sweets">
       <div className="pc-quick">
+        <button type="button" onClick={flip} aria-label="Change the colours, red or white">{icons.look}</button>
         <button type="button" onClick={saveContact} aria-label="Save Prem Sweets to your contacts">{icons.save}</button>
         <button type="button" onClick={share} aria-label="Share Prem Sweets">{icons.share}</button>
       </div>
