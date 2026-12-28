@@ -65,7 +65,7 @@ export default function HomeCard() {
           <p>Kud wale, since 1925</p>
           <div>
             <a href="#hours" className={now?.open ? 'is-open' : undefined}>{now ? (now.open ? 'Open till 8 PM' : 'Opens at 8 AM') : '8 AM to 8 PM'}</a>
-            <a href="#reviews">{icons.google}{ratingAll.toFixed(1)}{icons.star}</a>
+            <a href="#reviews" aria-label={`Rated ${ratingAll.toFixed(1)} on Google`}>{ratingAll.toFixed(1)}{icons.star}Google</a>
           </div>
         </div>
       </div></div>

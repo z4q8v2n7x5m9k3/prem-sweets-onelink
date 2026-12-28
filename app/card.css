@@ -2,13 +2,18 @@
 .tc{--cot:#f3e8d5;--low:#a3190b;position:relative;isolation:isolate;width:calc(440*var(--u));height:calc(814*var(--u));margin:0 auto;background:var(--red);color:var(--cot);font:400 calc(12*var(--u))/1.25 var(--text)}
 .tc img{display:block}
 .tc a,.tc button{color:inherit;-webkit-tap-highlight-color:transparent}
-.tc .tc-id .pc-say a{padding:0 calc(12*var(--u))}
 .js:not(.no-open) .tc{--wait:2.2s}
 /* the logo and the name, under the banner */
 .tc .tc-id{position:absolute;z-index:2;left:0;top:calc(191*var(--u));width:calc(440*var(--u));margin:0;padding:0;border-radius:0;background:none}
 .tc-id .pc-id{margin-right:0}
 .tc-id .pc-seal{top:calc(9*var(--u))}
-.tc .tc-id .pc-say{top:calc(49*var(--u))}
+.tc .tc-id .pc-say{top:calc(54*var(--u))}
+/* the hours and the rating: one quiet line of words, no boxes */
+.flip .tc .tc-id .pc-say div{gap:0;margin-top:calc(2*var(--u))}
+.flip .tc .tc-id .pc-say a{gap:calc(6*var(--u));height:calc(36*var(--u));padding:0;border-radius:0;background:none;color:#f6ead6;font-size:calc(14.5*var(--u));font-weight:400}
+.flip .tc .tc-id .pc-say a::before{content:"";width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:#f6ead6}
+.flip .tc .tc-id .pc-say a+a::before{width:1px;height:calc(14*var(--u));margin:0 calc(6*var(--u)) 0 calc(12*var(--u));border-radius:0;background:rgb(246 234 214/.5)}
+.flip .tc .tc-id .pc-say a svg{width:calc(14*var(--u));height:calc(14*var(--u));padding:0;background:none;color:#f6ead6}
 /* the banner: its lower edge is cut to the round of the logo, and a fine line follows it */
 .tc-top{position:absolute;left:calc(20*var(--u));top:calc(20*var(--u));width:calc(400*var(--u));height:calc(206*var(--u))}
 .tc-hero{position:absolute;inset:0;overflow:hidden;background:#4a0a10;-webkit-mask:url(/ps/cut-low.svg) 0 0/100% 100% no-repeat;mask:url(/ps/cut-low.svg) 0 0/100% 100% no-repeat;touch-action:pan-y;user-select:none;-webkit-user-select:none}
