@@ -6,7 +6,52 @@ import { useEffect } from 'react'
 // pressed thing and taken away again, so no button needs to know about it.
 const sweets = '.bt, .sq a, .kd a, .fv-ring a, .cu-pick button, .pi-item, .pi-cats button, .pi-cats a'
 
+// No tap is lost: phones sometimes give the touch but not the click that should follow it. If the click has not
+// come shortly after a clean tap, it is sent for them; one that arrives late is then left out.
+function useSureTap() {
+  useEffect(() => {
+    let down: { el: HTMLElement; id: number; x: number; y: number; at: number } | null = null
+    let sent: { el: HTMLElement; at: number } | null = null
+    let wait = 0, scrolled = 0
+    const roll = () => { scrolled = performance.now() }
+    const press = (e: PointerEvent) => {
+      down = null
+      if (!e.isPrimary || e.pointerType === 'mouse' || performance.now() - scrolled < 160) return
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>('a[href], button:not(:disabled)')
+      if (el && !el.closest('.pc-hero, .tc-hero, .fv-ring')) down = { el, id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now() }
+    }
+    const lift = (e: PointerEvent) => {
+      const d = down
+      down = null
+      if (!d || d.id !== e.pointerId || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || performance.now() - d.at > 600) return
+      window.clearTimeout(wait)
+      wait = window.setTimeout(() => { if (d.el.isConnected) { sent = { el: d.el, at: performance.now() }; d.el.click() } }, 300)
+    }
+    const drop = () => { down = null }
+    const click = (e: MouseEvent) => {
+      if (!e.isTrusted) return
+      if (sent && performance.now() - sent.at < 900 && sent.el.contains(e.target as Node)) { e.preventDefault(); e.stopImmediatePropagation(); return }
+      window.clearTimeout(wait)
+    }
+    const o = { passive: true, capture: true } as const
+    window.addEventListener('scroll', roll, o)
+    window.addEventListener('pointerdown', press, o)
+    window.addEventListener('pointerup', lift, o)
+    window.addEventListener('pointercancel', drop, o)
+    window.addEventListener('click', click, true)
+    return () => {
+      window.clearTimeout(wait)
+      window.removeEventListener('scroll', roll, true)
+      window.removeEventListener('pointerdown', press, true)
+      window.removeEventListener('pointerup', lift, true)
+      window.removeEventListener('pointercancel', drop, true)
+      window.removeEventListener('click', click, true)
+    }
+  }, [])
+}
+
 export default function Tap() {
+  useSureTap()
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const down = (e: PointerEvent) => {

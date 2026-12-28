@@ -14,6 +14,8 @@ import { useCart } from '../lib/cart'
 import { kmText, useNear } from '../lib/near'
 
 const days = ['Today', 'Tomorrow', 'Later']
+// what most people take, ready to add when nothing is picked yet
+const loved = ['patisa', 'ladoo-besan', 'gulab-jamun', 'kaju-paan', 'shaadi-mix'].map((id) => findItem(id)!)
 const times = ['Morning', 'Afternoon', 'Evening']
 
 export default function OrderClient() {
@@ -59,18 +61,28 @@ export default function OrderClient() {
     window.open(waLink(text, s.phone?.e164), '_blank', 'noopener')
   }
 
-  const head = <div className="pi-sticky"><PageHead title="Checkout" back="/menu" /></div>
+  const head = <div className="pi-sticky"><PageHead title="Your Order" back="/menu" /></div>
 
   if (ready && !cart.count) {
     return (
       <main className="ps pi">
         {head}
-        <div className="ps-col">
-          <div className="ps-card pi-empty">
-            <img src="/ps/s/gujiya.webp" alt="" />
-            <p>Your box is empty</p>
-            <Bt w={230} look="red" href="/menu" replace icon={<Ic n="order" />}>Pick Some Mithai</Bt>
-          </div>
+        <div className="co">
+          <section>
+            <h2>Start with a favourite</h2>
+            <p className="co-say">Tap + to add. Your store and time come next.</p>
+            {loved.map((i) => {
+              const v = i.variants.find((x) => x.key.startsWith('500')) ?? i.variants[0]
+              return (
+                <div key={i.id} className="co-line">
+                  <img src={photo[i.id] ?? i.art ?? '/ps/emblem-red.webp'} alt="" />
+                  <p><b>{i.name}</b>{v.label}, {rupee(v.price)}</p>
+                  <Count id={i.id} size={v.key} what={i.name} />
+                </div>
+              )
+            })}
+          </section>
+          <section className="co-all"><Bt w={230} look="red" href="/menu" replace icon={<Ic n="book" />}>See Full Menu</Bt></section>
         </div>
       </main>
     )

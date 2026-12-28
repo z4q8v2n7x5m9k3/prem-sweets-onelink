@@ -3,12 +3,12 @@
 import Ic from '../components/Ic'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import BackToTop from '../components/BackToTop'
 import Bt from '../components/Bt'
 import Count from '../components/Count'
 import PageHead from '../components/PageHead'
 import { icons } from '../components/icons'
 import { categories, packed, photo, rupee, type Item } from '../data/menu'
-import { waLink } from '../data/site'
 import { useCart } from '../lib/cart'
 
 function Row({ item }: { item: Item }) {
@@ -57,7 +57,10 @@ export default function MenuClient() {
     const id = new URLSearchParams(window.location.search).get('cat')
     if (!id || id === categories[0].id || !categories.some((c) => c.id === id)) return
     setActive(id)
-    const f = window.requestAnimationFrame(() => go(id, 'instant' as ScrollBehavior))
+    const f = window.requestAnimationFrame(() => {
+      go(id, 'instant' as ScrollBehavior)
+      window.history.replaceState(null, '', '/menu') // asked once: coming back later finds the menu as it was left
+    })
     return () => window.cancelAnimationFrame(f)
   }, [])
 
@@ -92,24 +95,32 @@ export default function MenuClient() {
   }
 
   // The list of categories is a step of its own: the phone's back button closes it and stays on the menu.
-  const then = useRef<(() => void) | null>(null)
+  const chosen = useRef<string | null>(null)
   const open = () => {
     window.history.scrollRestoration = 'manual'
     window.history.pushState(null, '', window.location.href)
     setSheet(true)
   }
-  const close = (next?: () => void) => {
-    then.current = next ?? null
+  const close = () => {
     setSheet(false)
     window.history.back()
+  }
+  // a tap on a category closes the list and opens that category, both at once
+  const choose = (id: string) => {
+    chosen.current = id
+    setActive(id)
+    setQ('')
+    window.setTimeout(() => go(id, 'instant' as ScrollBehavior), 0)
+    close()
   }
   useEffect(() => {
     if (!sheet) return
     const back = () => {
       setSheet(false)
-      const next = then.current
-      then.current = null
-      window.setTimeout(() => { next?.(); window.history.scrollRestoration = 'auto' }, 0)
+      const id = chosen.current
+      chosen.current = null
+      // some phones move the page while stepping back: put the category in its place again
+      window.setTimeout(() => { if (id) go(id, 'instant' as ScrollBehavior); window.history.scrollRestoration = 'auto' }, 30)
     }
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') window.history.back() }
     window.addEventListener('popstate', back, { once: true })
@@ -117,9 +128,8 @@ export default function MenuClient() {
     return () => window.removeEventListener('keydown', key)
   }, [sheet])
 
-  // with nothing picked yet, an order starts as a chat with the shop
   const order = (w: number, inSheet?: boolean) => (
-    <Bt className="pi-now" w={w} side="r" look="red" replace={inSheet} icon={<Ic n="order" />} href={cart.count > 0 ? '/order' : waLink('Namaste Prem Sweets, I want to order mithai: ')}>Order Now</Bt>
+    <Bt className="pi-now" w={w} side="r" look="red" replace={inSheet} icon={<Ic n="order" />} href="/order">Order Now</Bt>
   )
 
   return (
@@ -153,6 +163,7 @@ export default function MenuClient() {
         {!q && <p className="pi-none">Also in store, at MRP: {packed.join(', ')}.</p>}
       </div>
 
+      <BackToTop above />
       <div className="pi-dock">
         <Bt className="ct" w={180} onClick={open} icon={<Ic n="prem-nagar" />}>Categories</Bt>
         {cart.count > 0 && <Link className="cb" href="/order"><p>{cart.count} {cart.count === 1 ? 'item' : 'items'}<strong>{rupee(cart.total)}</strong></p><span>Checkout{icons.next}</span></Link>}
@@ -167,7 +178,7 @@ export default function MenuClient() {
           </div>
           <div className="pi-cats">
             {categories.map((c) => (
-              <button key={c.id} type="button" className={active === c.id ? 'is-on' : undefined} onClick={() => close(() => pick(c.id))}>
+              <button key={c.id} type="button" className={active === c.id ? 'is-on' : undefined} onClick={() => choose(c.id)}>
                 <img src={c.cover} alt="" decoding="async" /><b>{c.title}</b>
               </button>
             ))}

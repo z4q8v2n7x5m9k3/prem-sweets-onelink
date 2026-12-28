@@ -9,6 +9,7 @@ import Motion from './components/Motion'
 import Slide from './components/Slide'
 import Tap from './components/Tap'
 import { CartProvider } from './lib/cart'
+import { trailScript } from './lib/trail'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script dangerouslySetInnerHTML={{ __html: `${boot};${trailScript}` }} />
       </head>
       <body>
         <CartProvider>{children}</CartProvider>

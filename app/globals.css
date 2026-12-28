@@ -314,6 +314,11 @@ html:not(.flip) .pc-logo .l-ink{display:none}
 .one img{width:auto;height:calc(17*var(--u))}
 .ph-top{position:fixed;z-index:40;right:max(calc(16*var(--u)),calc(50vw - 204px));bottom:calc(22*var(--u));opacity:0;pointer-events:none;transition:opacity .2s ease}
 .ph-top.is-on{opacity:1;pointer-events:auto}
+.ps-round.ph-top{width:calc(56*var(--u));height:calc(56*var(--u))}
+.ps-round.ph-top svg{width:calc(25*var(--u));height:calc(25*var(--u))}
+.ph-top.is-above{bottom:calc(98*var(--u) + env(safe-area-inset-bottom))}
+.co-say{margin:calc(-4*var(--u)) 0 calc(10*var(--u));font-size:calc(14.5*var(--u));color:var(--soft)}
+.co-all .bt{margin:0 auto}
 
 /* inner pages */
 .pi{padding-bottom:calc(60*var(--u))}
@@ -479,10 +484,10 @@ html:not(.flip) .pc-logo .l-ink{display:none}
 /* opening: the logo builds itself, sweets jump out of the kadai, it flies to its place on the card and stays */
 .pl{position:fixed;inset:0;z-index:9999;touch-action:none;animation:pl-gone .01s linear 2.8s forwards}
 .pl-ground{position:absolute;inset:0;background:var(--red);clip-path:circle(150vmax at 50% 50%);animation:pl-seal .7s cubic-bezier(.55,.05,.25,1) 2.05s forwards}
-@keyframes pl-seal{to{clip-path:circle(var(--end,calc(66*var(--u))) at calc(50% - calc(134*var(--u))) calc(104*var(--u)))}}
+@keyframes pl-seal{to{clip-path:circle(var(--end,calc(66*var(--u))) at calc(50% - calc(134*var(--u))) calc(272*var(--u)))}}
 .pl-x,.pl-y{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.pl-x{left:calc(50% - calc(134*var(--u)));top:calc(110.9*var(--u));--dx:calc(134*var(--u));--dy:calc(50vh - 110.9*var(--u));animation:pl-x .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards}
-@supports (height:1dvh){.pl-x{--dy:calc(50dvh - 110.9*var(--u))}}
+.pl-x{left:calc(50% - calc(134*var(--u)));top:calc(278.9*var(--u));--dx:calc(134*var(--u));--dy:calc(50vh - 278.9*var(--u));animation:pl-x .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards}
+@supports (height:1dvh){.pl-x{--dy:calc(50dvh - 278.9*var(--u))}}
 .pl-y{animation:pl-y .7s cubic-bezier(.6,-.18,.3,1) 2.05s backwards}
 .pl-logo{position:absolute;width:calc(270*var(--u));height:calc(260.4*var(--u));left:calc(-135*var(--u));top:calc(-130.2*var(--u));transform:scale(.35556);animation:pl-size .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards;will-change:transform}
 .pl-logo>img:not(.pl-pop){position:absolute;inset:0;width:100%;height:100%}
@@ -563,7 +568,7 @@ html:not(.js) .ps-in{opacity:1;transform:none}
 [data-mo=hills][data-go]{animation:mo-hills 1.5s cubic-bezier(.16,1,.3,1) var(--w,0ms) backwards}
 @keyframes mo-hills{from{opacity:0;transform:translateY(calc(70*var(--u)))}35%{opacity:1}}
 @keyframes mo-up{from{opacity:0;transform:translateY(calc(38*var(--u)))}}
-@keyframes mo-title{from{opacity:0;transform:translateY(calc(26*var(--u)));letter-spacing:.2em}}
+@keyframes mo-title{from{opacity:0;transform:translateY(calc(26*var(--u)));}}
 @keyframes mo-pop{from{opacity:0;transform:translateY(calc(46*var(--u))) scale(.72)}}
 @keyframes mo-zoom{from{opacity:0;transform:translateY(calc(24*var(--u))) scale(.84)}}
 @keyframes mo-open{from{opacity:0;clip-path:inset(16% 12% round calc(40*var(--u)));transform:translateY(calc(30*var(--u)))}40%{opacity:1}to{clip-path:inset(0 round calc(24*var(--u)))}}
@@ -738,13 +743,14 @@ html:not(.js) .ps-in{opacity:1;transform:none}
 
 /* pages slide over one another */
 .vt-on :is(.pc,.pi>.ps-col,.pi>.co){animation:none!important}
-.vt-go::view-transition-old(root),.vt-go::view-transition-new(root),.vt-back::view-transition-old(root),.vt-back::view-transition-new(root){mix-blend-mode:normal;animation-duration:.44s;animation-timing-function:cubic-bezier(.32,.72,0,1);animation-fill-mode:both}
+.vt-go::view-transition-old(root),.vt-go::view-transition-new(root),.vt-back::view-transition-old(root),.vt-back::view-transition-new(root){mix-blend-mode:normal;animation-duration:.36s;animation-timing-function:cubic-bezier(.32,.72,0,1);animation-fill-mode:both}
 .vt-go::view-transition-new(root){z-index:2;animation-name:vt-right;box-shadow:0 0 40px rgb(40 0 0/.45)}
 .vt-go::view-transition-old(root){animation-name:vt-left}
 .vt-back::view-transition-old(root){z-index:2;animation-name:vt-right;animation-direction:reverse;animation-timing-function:cubic-bezier(1,0,.68,.28);box-shadow:0 0 40px rgb(40 0 0/.45)}
 .vt-back::view-transition-new(root){animation-name:vt-left;animation-direction:reverse;animation-timing-function:cubic-bezier(1,0,.68,.28)}
 @keyframes vt-right{from{transform:translateX(100%)}to{transform:none}}
-@keyframes vt-left{from{transform:none;filter:none}to{transform:translateX(-26%);filter:brightness(.72)}}
+@keyframes vt-left{from{transform:none}to{transform:translateX(-26%)}}
+::view-transition{pointer-events:none}
 
 /* why: four rows, the photo coming out of the dark behind the words */
 @media (prefers-reduced-motion:reduce){}

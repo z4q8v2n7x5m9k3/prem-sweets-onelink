@@ -1,4 +1,5 @@
 import Ic from '../components/Ic'
+import BackToTop from '../components/BackToTop'
 import Bt from '../components/Bt'
 import type { Metadata } from 'next'
 import { Back } from '../components/PageHead'
@@ -31,6 +32,7 @@ export default function Page() {
         ))}
         <Back />
       </div>
+      <BackToTop />
     </main>
   )
 }

@@ -1,17 +1,18 @@
 /* The main card on its 440 frame, in Prem Sweets' red and raw cotton */
-.tc{--cot:#f3e8d5;--low:#a3190b;position:relative;isolation:isolate;width:calc(440*var(--u));height:calc(808*var(--u));margin:0 auto;background:var(--red);color:var(--cot);font:400 calc(12*var(--u))/1.25 var(--text)}
+.tc{--cot:#f3e8d5;--low:#a3190b;position:relative;isolation:isolate;width:calc(440*var(--u));height:calc(814*var(--u));margin:0 auto;background:var(--red);color:var(--cot);font:400 calc(12*var(--u))/1.25 var(--text)}
 .tc img{display:block}
 .tc a,.tc button{color:inherit;-webkit-tap-highlight-color:transparent}
 .tc .tc-id .pc-say a{padding:0 calc(12*var(--u))}
 .js:not(.no-open) .tc{--wait:2.2s}
-/* the logo and the name, as they always were */
-.tc .tc-id{position:absolute;z-index:2;left:0;top:calc(23*var(--u));width:calc(440*var(--u));margin:0;padding:0;border-radius:0;background:none}
+/* the logo and the name, under the banner */
+.tc .tc-id{position:absolute;z-index:2;left:0;top:calc(191*var(--u));width:calc(440*var(--u));margin:0;padding:0;border-radius:0;background:none}
 .tc-id .pc-id{margin-right:0}
 .tc-id .pc-seal{top:calc(9*var(--u))}
-/* the banner: its top edge is cut to the round of the logo, and a fine line follows it */
-.tc-top{position:absolute;left:calc(20*var(--u));top:calc(150*var(--u));width:calc(400*var(--u));height:calc(196*var(--u))}
-.tc-hero{position:absolute;inset:0;overflow:hidden;background:#4a0a10;-webkit-mask:url(/ps/cut-top.svg) 0 0/100% 100% no-repeat;mask:url(/ps/cut-top.svg) 0 0/100% 100% no-repeat;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.tc-hero .bn>span{left:calc(22*var(--u));justify-content:flex-end;padding:0 0 calc(19*var(--u))}
+.tc .tc-id .pc-say{top:calc(49*var(--u))}
+/* the banner: its lower edge is cut to the round of the logo, and a fine line follows it */
+.tc-top{position:absolute;left:calc(20*var(--u));top:calc(20*var(--u));width:calc(400*var(--u));height:calc(206*var(--u))}
+.tc-hero{position:absolute;inset:0;overflow:hidden;background:#4a0a10;-webkit-mask:url(/ps/cut-low.svg) 0 0/100% 100% no-repeat;mask:url(/ps/cut-low.svg) 0 0/100% 100% no-repeat;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tc-hero .bn>span{left:calc(22*var(--u));justify-content:flex-end;padding:0 0 calc(47*var(--u))}
 .tc-hero .bn b{font-size:calc(30*var(--u))}
 .tc-hero .bn em{margin-top:calc(8*var(--u))}
 .tc-edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -20,20 +21,23 @@
 .tc-dots button::before{content:"";display:block;width:calc(6*var(--u));height:calc(6*var(--u));border-radius:calc(9*var(--u));background:#f8f3e9;opacity:.55;transition:width .35s ease,opacity .35s ease}
 .tc-dots .is-on::before{width:calc(20*var(--u));opacity:1}
 /* the buttons */
-.tc-do{position:absolute;left:calc(20*var(--u));top:calc(362*var(--u));display:grid;grid-template-columns:calc(195*var(--u)) calc(195*var(--u));gap:calc(10*var(--u))}
-.tc-do a{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));height:calc(52*var(--u));border-radius:calc(16*var(--u));background:var(--low);color:#fffaf0;font-size:calc(16.5*var(--u));font-weight:600;letter-spacing:.005em;transition:transform .15s ease}
-.tc-do a:active{transform:scale(.97)}
-.tc-do svg{position:relative;width:calc(24*var(--u));height:calc(24*var(--u))}
-.tc-do b{position:relative;font-weight:600}
-.tc-do i{position:absolute;right:0;top:0;width:calc(125*var(--u));height:calc(52*var(--u));border-radius:0 calc(16*var(--u)) calc(16*var(--u)) 0;background:linear-gradient(270deg,rgb(244 236 222/.34),rgb(244 236 222/.1) 26%,rgb(244 236 222/0) 52%);-webkit-mask:50% 50%/cover no-repeat;mask:50% 50%/cover no-repeat}
-/* one soft light keeps turning around every outline, slow and even */
-@property --ba{syntax:"<angle>";inherits:false;initial-value:0deg}
-.glow{position:absolute;inset:0;pointer-events:none;background:conic-gradient(from var(--ba),rgb(251 243 226/.3) 0deg,#fffaf0 40deg,rgb(251 243 226/.3) 110deg,rgb(251 243 226/.3) 360deg);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:turn-light 9s linear infinite}
-@keyframes turn-light{to{--ba:360deg}}
-.tc.is-away .glow{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.glow{animation:none}}
+/* the first Prem Sweets buttons: warm white, a fine gold edge, a soft shadow, the drawing in its own round */
+.tc-do{position:absolute;left:calc(20*var(--u));top:calc(358*var(--u));display:grid;grid-template-columns:calc(196*var(--u)) calc(196*var(--u));gap:calc(12*var(--u)) calc(8*var(--u))}
+.tc .tc-do .bt{--s1:#ffeedb;--s2:#fffaf2;--g1:#c98a45;--g2:#f8dba6;--t:#bb200f;--d:#fff8ee;--ic:#bb200f}
+.tc .tc-do .bt-s{filter:drop-shadow(0 calc(7*var(--u)) calc(6*var(--u)) rgb(96 10 2/.3))}
+.tc .tc-do .bt-s path{stroke-width:1.2}
+.tc .tc-do .bt-s path{stroke:url(#tc-gold)}
+.tc .tc-do .bt-i{border:calc(1.2*var(--u)) solid transparent;background:linear-gradient(var(--d),var(--d)) padding-box,linear-gradient(135deg,var(--g1),var(--g2) 35%,var(--g1) 65%,var(--g2)) border-box!important;box-shadow:0 calc(7*var(--u)) calc(12*var(--u)) calc(-4*var(--u)) rgb(96 10 2/.45)}
+.tc .tc-do .bt b{font:500 calc(16*var(--u))/1 var(--text)}
+.tc .tc-do .bt:last-child b{letter-spacing:-.022em}
+/* one soft light keeps turning around the outline of the red pieces, slow and even */
+.glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.glow::before{content:"";position:absolute;left:50%;top:50%;width:108%;aspect-ratio:1;margin:-54% 0 0 -54%;background:conic-gradient(rgb(251 243 226/.3) 0deg,#fffaf0 40deg,rgb(251 243 226/.3) 110deg,rgb(251 243 226/.3) 360deg);animation:turn-light 9s linear var(--at,0s) infinite;will-change:transform}
+@keyframes turn-light{to{transform:rotate(1turn)}}
+.tc.is-away .glow::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.glow::before{animation:none}}
 /* The Menu and the stores, moulded into each other */
-.mm{position:absolute;left:calc(20*var(--u));top:calc(492*var(--u));width:calc(400*var(--u));height:calc(220*var(--u))}
+.mm{position:absolute;left:calc(20*var(--u));top:calc(500*var(--u));width:calc(400*var(--u));height:calc(220*var(--u))}
 .mm>div{position:absolute;left:0;width:100%;height:calc(132*var(--u));pointer-events:none;transition:transform .2s ease}
 .mm>div:has(a:active){transform:scale(.985)}
 .mm-a{top:0}
@@ -56,7 +60,7 @@
 .tc-quick button{display:grid;place-items:center;width:calc(36*var(--u));height:calc(36*var(--u));padding:0;border:1px solid rgb(248 238 218/.5);border-radius:50%;background:rgb(74 10 16/.72);cursor:pointer}
 .tc-quick svg{width:calc(18*var(--u));height:calc(18*var(--u))}
 /* WhatsApp and Call Now: the cut button, made like the others in red with a cotton line */
-.tc-talk{position:absolute;left:calc(20*var(--u));top:calc(728*var(--u));display:flex;gap:calc(8*var(--u));width:calc(400*var(--u))}
+.tc-talk{position:absolute;left:calc(20*var(--u));top:calc(736*var(--u));display:flex;gap:calc(8*var(--u));width:calc(400*var(--u))}
 .tc-talk .bt{--s1:var(--low);--s2:var(--low);--t:#fbf4e6;--d:#f1e9da;--ic:#c4200f}
 .tc-talk .bt .bt-s>path{stroke:none}
 .tc-talk .bt b{font:600 calc(16.5*var(--u))/1 var(--text);color:#fffaf0}

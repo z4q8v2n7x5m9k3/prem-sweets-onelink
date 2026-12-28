@@ -4,6 +4,7 @@ import Bt from '../components/Bt'
 import { useEffect, useRef } from 'react'
 import NearBtn from '../components/NearBtn'
 import { Back } from '../components/PageHead'
+import BackToTop from '../components/BackToTop'
 import PageTop from '../components/PageTop'
 import StoreCard from '../components/StoreCard'
 import { useNear } from '../lib/near'
@@ -41,6 +42,7 @@ export default function StoresClient() {
         </div>
         <Back />
       </div>
+      <BackToTop />
     </main>
   )
 }
