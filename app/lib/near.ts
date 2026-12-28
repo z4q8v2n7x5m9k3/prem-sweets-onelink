@@ -1,6 +1,6 @@
 'use client'
 
-// Nearest store, the way it works on Talla: ask once, measure, remember for this visit.
+// Nearest store, ask once, measure, remember for this visit.
 import { useCallback, useState } from 'react'
 import { stores } from '../data/site'
 

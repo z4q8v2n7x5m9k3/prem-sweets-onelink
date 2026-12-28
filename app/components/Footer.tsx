@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Reveal from './Reveal'
 import { icons } from './icons'
-import { site, waLink } from '../data/site'
+import { site } from '../data/site'
 
 // A heap of their own drawn sweets sits on the edge of a white panel.
 export default function Footer() {
@@ -13,7 +13,6 @@ export default function Footer() {
         <p className="foot-line">Kud wale, since 1925</p>
         <nav className="foot-l" aria-label="Pages"><Link href="/menu">Menu</Link><Link href="/stores">Stores</Link><Link href="/reviews">Reviews</Link><a href={site.website} target="_blank" rel="noopener noreferrer">Website</a></nav>
         <div className="foot-s">
-          <a href={waLink('Namaste Prem Sweets, ')} style={{ color: '#25d366' }} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">{icons.whatsapp}</a>
           <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/ps/instagram.png" alt="" width={512} height={512} /></a>
           <a href={site.facebook} style={{ color: '#1877f2' }} target="_blank" rel="noopener noreferrer" aria-label="Facebook">{icons.facebook}</a>
         </div>

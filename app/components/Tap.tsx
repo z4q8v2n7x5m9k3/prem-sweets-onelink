@@ -25,7 +25,7 @@ export default function Tap() {
         window.addEventListener('pointercancel', let0)
       }
       const el = (e.target as Element | null)?.closest?.<HTMLElement>('a[href], button:not(:disabled)')
-      if (!el || e.button > 0 || el.closest('.pc-hero, .pc-dots, .kd, .fv-ring, .bt')) return
+      if (!el || e.button > 0 || el.closest('.pc-hero, .tc-hero, .pc-dots, .kd, .fv-ring, .bt')) return
       const r = el.getBoundingClientRect()
       if (r.width < 24 || r.height < 24) return
       const x = e.clientX - r.left, y = e.clientY - r.top

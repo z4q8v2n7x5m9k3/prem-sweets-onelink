@@ -10,7 +10,8 @@ import Logo from './Logo'
 import Square from './Square'
 import { icons } from './icons'
 import { useOpen } from '../lib/open'
-import { ratingAll, site, stores, waLink } from '../data/site'
+import { saveContact } from '../lib/contact'
+import { ratingAll, site, waLink } from '../data/site'
 
 // each banner is a photo with room for a line of its own; a tap opens what it shows
 const covers = [
@@ -22,24 +23,6 @@ const covers = [
   { img: 'b-gift', title: ['Gift', 'Boxes'], line: 'Plan yours', href: '#gifting' },
 ]
 const rise = (i: number) => ({ '--i': i }) as CSSProperties
-
-function saveContact() {
-  const card = [
-    'BEGIN:VCARD', 'VERSION:3.0', 'N:;Prem Sweets;;;', 'FN:Prem Sweets', 'ORG:Prem Sweets',
-    ...site.phones.map((p) => `TEL;TYPE=WORK,VOICE:+${p.e164}`),
-    `URL:${site.website}`,
-    `ADR;TYPE=WORK:;;${stores[0].address.replace(/,/g, '\\,')};;;;India`,
-    'NOTE:Kud patisa and mithai since 1925', 'END:VCARD',
-  ].join('\r\n')
-  const url = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = 'Prem Sweets.vcf'
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 2000)
-}
 
 export default function MainCard() {
   const [at, setAt] = useState(0)

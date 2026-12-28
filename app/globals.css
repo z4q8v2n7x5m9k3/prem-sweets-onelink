@@ -113,7 +113,7 @@ html:not(.flip) .pc-logo .l-ink{display:none}
 .pc .pc-say h2{color:var(--red)}
 .pc .pc-say div{box-shadow:inset 0 0 0 calc(1*var(--u)) rgb(120 30 14/.26)}
 
-/* the buttons: Talla's size and make, in Prem's red, with a fine gold edge the light walks along */
+/* the buttons */
 @property --ba{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes ba{to{--ba:360deg}}
 
@@ -482,10 +482,10 @@ html:not(.flip) .pc-logo .l-ink{display:none}
 /* opening: the logo builds itself, sweets jump out of the kadai, it flies to its place on the card and stays */
 .pl{position:fixed;inset:0;z-index:9999;touch-action:none;animation:pl-gone .01s linear 2.8s forwards}
 .pl-ground{position:absolute;inset:0;background:var(--red);clip-path:circle(150vmax at 50% 50%);animation:pl-seal .7s cubic-bezier(.55,.05,.25,1) 2.05s forwards}
-@keyframes pl-seal{to{clip-path:circle(var(--end,calc(66*var(--u))) at calc(50% - calc(134*var(--u))) calc(286*var(--u)))}}
+@keyframes pl-seal{to{clip-path:circle(var(--end,calc(66*var(--u))) at calc(50% - calc(134*var(--u))) calc(88*var(--u)))}}
 .pl-x,.pl-y{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.pl-x{left:calc(50% - calc(134*var(--u)));top:calc(292.9*var(--u));--dx:calc(134*var(--u));--dy:calc(50vh - 292.9*var(--u));animation:pl-x .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards}
-@supports (height:1dvh){.pl-x{--dy:calc(50dvh - 292.9*var(--u))}}
+.pl-x{left:calc(50% - calc(134*var(--u)));top:calc(94.9*var(--u));--dx:calc(134*var(--u));--dy:calc(50vh - 94.9*var(--u));animation:pl-x .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards}
+@supports (height:1dvh){.pl-x{--dy:calc(50dvh - 94.9*var(--u))}}
 .pl-y{animation:pl-y .7s cubic-bezier(.6,-.18,.3,1) 2.05s backwards}
 .pl-logo{position:absolute;width:calc(270*var(--u));height:calc(260.4*var(--u));left:calc(-135*var(--u));top:calc(-130.2*var(--u));transform:scale(.35556);animation:pl-size .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards;will-change:transform}
 .pl-logo>img:not(.pl-pop){position:absolute;inset:0;width:100%;height:100%}
@@ -716,7 +716,6 @@ html:not(.js) .ps-in{opacity:1;transform:none}
 .nw :is(h3,p){position:absolute;z-index:1;left:calc(24*var(--u));color:var(--cream)}
 .nw h3{top:calc(24*var(--u));font:500 calc(42*var(--u))/1 var(--serif)}
 .nw p{top:calc(76*var(--u));font-size:calc(16*var(--u))}
-.nw-call{position:absolute!important;z-index:2;right:calc(20*var(--u));top:calc(22*var(--u))}
 .nw>.bt{position:absolute;left:0;bottom:calc(-2*var(--u))}
 
 /* shaadi and gifting: boxes on the edge of a cream card */
@@ -816,7 +815,6 @@ html:not(.flip) .pc .bt:is(.bt-insta,.bt-whats){--d:#fbf7ef!important}
 .sb{border:0;background:#f1e9da;box-shadow:none;color:#a81a0d!important}
 .sb-red{border:0;background:#c4200f;box-shadow:none;color:#f7f0e4!important}
 .fu-i{border:0;background:#e0d3bb;box-shadow:none;color:#a81a0d}
-.fu-i.nw-call{background:#f1e9da}
 .fu-i.is-wa{background:#e0d3bb;color:#1fa855}
 /* the two cards as sketches on raw cotton */
 .sq{--paper:#f1e9da;--ink:#4a231b;--title:#c4200f;--say:#5b3a31}

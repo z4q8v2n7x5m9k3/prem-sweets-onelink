@@ -28,7 +28,7 @@ export default function Slide() {
     const click = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="/"]')
-      if (!a || a.target || a.closest('.pc-hero, .fv-ring')) return // those two are also dragged
+      if (!a || a.target || a.closest('.pc-hero, .tc-hero, .fv-ring')) return // those two are also dragged
       const to = a.getAttribute('href')!
       const path = to.split(/[?#]/)[0]
       if (path === window.location.pathname) return

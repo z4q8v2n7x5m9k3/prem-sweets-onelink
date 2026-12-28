@@ -2,7 +2,7 @@ import Bt from './Bt'
 import Ic from './Ic'
 import Reveal from './Reveal'
 import Section from './Section'
-import { newStore, site } from '../data/site'
+import { newStore } from '../data/site'
 
 // The new store fills one tall photo; Directions sits in the bend at its foot.
 export default function NewStore() {
@@ -14,7 +14,6 @@ export default function NewStore() {
           <h3>Janipur</h3>
           <p>Kud ka swaad, ab Janipur mein</p>
         </div>
-        <a className="fu-i nw-call" href={`tel:+${site.phones[0].e164}`} aria-label="Call Prem Sweets"><Ic n="phone" /></a>
         <Bt w={188} href={newStore.map} icon={<Ic n="near" />}>Directions</Bt>
       </Reveal>
     </Section>
