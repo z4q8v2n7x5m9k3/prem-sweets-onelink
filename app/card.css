@@ -21,11 +21,11 @@
 .tc-dots .is-on::before{width:calc(20*var(--u));opacity:1}
 /* the buttons */
 .tc-do{position:absolute;left:calc(20*var(--u));top:calc(362*var(--u));display:grid;grid-template-columns:calc(195*var(--u)) calc(195*var(--u));gap:calc(10*var(--u))}
-.tc-do a{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));height:calc(52*var(--u));border-radius:calc(16*var(--u));background:linear-gradient(100deg,rgb(244 236 222/.03),rgb(244 236 222/.1)),var(--low);color:#fbf4e6;font-size:calc(16*var(--u));font-weight:500;letter-spacing:.005em;transition:transform .15s ease}
+.tc-do a{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));height:calc(52*var(--u));border-radius:calc(16*var(--u));background:var(--low);color:#fffaf0;font-size:calc(16.5*var(--u));font-weight:600;letter-spacing:.005em;transition:transform .15s ease}
 .tc-do a:active{transform:scale(.97)}
 .tc-do svg{position:relative;width:calc(24*var(--u));height:calc(24*var(--u))}
-.tc-do b{position:relative;font-weight:500}
-.tc-do i{position:absolute;right:0;top:0;width:calc(125*var(--u));height:calc(52*var(--u));border-radius:0 calc(16*var(--u)) calc(16*var(--u)) 0;background:linear-gradient(270deg,rgb(244 236 222/.36),rgb(244 236 222/.05) 62%,rgb(244 236 222/0) 85%);-webkit-mask:50% 50%/cover no-repeat;mask:50% 50%/cover no-repeat}
+.tc-do b{position:relative;font-weight:600}
+.tc-do i{position:absolute;right:0;top:0;width:calc(125*var(--u));height:calc(52*var(--u));border-radius:0 calc(16*var(--u)) calc(16*var(--u)) 0;background:linear-gradient(270deg,rgb(244 236 222/.34),rgb(244 236 222/.1) 26%,rgb(244 236 222/0) 52%);-webkit-mask:50% 50%/cover no-repeat;mask:50% 50%/cover no-repeat}
 /* one soft light keeps turning around every outline, slow and even */
 @property --ba{syntax:"<angle>";inherits:false;initial-value:0deg}
 .glow{position:absolute;inset:0;pointer-events:none;background:conic-gradient(from var(--ba),rgb(251 243 226/.3) 0deg,#fffaf0 40deg,rgb(251 243 226/.3) 110deg,rgb(251 243 226/.3) 360deg);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:turn-light 9s linear infinite}
@@ -59,5 +59,5 @@
 .tc-talk{position:absolute;left:calc(20*var(--u));top:calc(728*var(--u));display:flex;gap:calc(8*var(--u));width:calc(400*var(--u))}
 .tc-talk .bt{--s1:var(--low);--s2:var(--low);--t:#fbf4e6;--d:#f1e9da;--ic:#c4200f}
 .tc-talk .bt .bt-s>path{stroke:none}
-.tc-talk .bt b{font:500 calc(16*var(--u))/1 var(--text)}
+.tc-talk .bt b{font:600 calc(16.5*var(--u))/1 var(--text);color:#fffaf0}
 .tc-talk .bt-i svg{width:calc(27*var(--u));height:calc(27*var(--u))}
