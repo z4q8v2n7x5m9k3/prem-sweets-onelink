@@ -25,11 +25,12 @@ export default function HomePage({ card }: { card: ReactNode }) {
       <main className="ps home">
         {card}
 
+        {/* first the sweets */}
         <Line strip="patisa" />
         <Section>
           <Reveal className="ex">
-            <h2 className="ps-title">Explore Menu</h2>
-            <p>Pick a mithai to see its price</p>
+            <h2 className="ps-title">Pick Your Mithai</h2>
+            <p>Tap one to see the prices</p>
           </Reveal>
           <Reveal>
             <div className="kd">
@@ -42,9 +43,23 @@ export default function HomePage({ card }: { card: ReactNode }) {
         </Section>
 
         <Line />
-        <Section title="The Favourites">
+        <Section title="Most Loved">
           <span className="bg bg-kud" aria-hidden="true" />
           <Reveal><Favourites /></Reveal>
+        </Section>
+
+        <Line />
+        <Section title="Shaadi & Gifting" id="gifting">
+          <Reveal><Gifts /></Reveal>
+        </Section>
+
+        {/* then why to trust them */}
+        <Line />
+        <Section title="Why Prem Sweets" id="why">
+          <Reveal className="wy">
+            {why.map(([img, t, d]) => <p key={t}><img src={`/ps/${img}.webp`} alt="" loading="lazy" /><b>{t}</b>{d}</p>)}
+            <img className="wy-box" src="/ps/photo/x-patisa.webp" alt="An open Prem Sweets box full of patisa" loading="lazy" />
+          </Reveal>
         </Section>
 
         <Line />
@@ -53,16 +68,8 @@ export default function HomePage({ card }: { card: ReactNode }) {
             <span className="st-year" aria-hidden="true">1925</span>
             <img className="st-man" src="/ps/story/founder.webp" alt="Engraving of Pt. Lok Nath Khajuria with the hills behind him" width={860} height={535} loading="lazy" />
             <h3>Pt. Lok Nath Khajuria</h3>
-            <p>He began Prem Sweets in Kud, on purity, honesty and the trust of his customers.</p>
+            <p>In 1925 he opened Prem Sweets in the hills of Kud, on purity, honesty and his customers’ trust.</p>
           </Reveal>
-        </Section>
-
-        <Line />
-        <NewStore />
-
-        <Line />
-        <Section title="Shaadi & Gifting" id="gifting">
-          <Reveal><Gifts /></Reveal>
         </Section>
 
         <Line art="line/hands" />
@@ -75,16 +82,12 @@ export default function HomePage({ card }: { card: ReactNode }) {
           <span className="bg bg-kadai" aria-hidden="true" />
         </Section>
 
-        <Line />
-        <Section title="Why Prem Sweets" id="why">
-          <Reveal className="wy">
-            {why.map(([img, t, d]) => <p key={t}><img src={`/ps/${img}.webp`} alt="" loading="lazy" /><b>{t}</b>{d}</p>)}
-            <img className="wy-box" src="/ps/photo/x-patisa.webp" alt="An open Prem Sweets box full of patisa" loading="lazy" />
-          </Reveal>
-        </Section>
-
         <Line art="line/star" />
         <Reviews />
+
+        {/* last, coming to a store */}
+        <Line />
+        <NewStore />
 
         <Line />
         <Hours />

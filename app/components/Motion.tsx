@@ -7,13 +7,14 @@ import { useEffect } from 'react'
 // reached, a moment after the one before it, and is then left exactly as its own styles have it.
 const moves: Record<string, string> = {
   title: '.ps-title',
-  up: '.ex p, .kd-all, .fv-say, .fv > .bt, .st h3, .st p, .nw > .bt, .gf h3, .gf p, .gf .bt, .gr, .gr-b a, .ig, .hr, .hr-days button, .hr-say, .fu-tabs button, .fu-near, .foot-logo, .foot-line, .foot-l a, .one, .pi-item, .shop, .nb',
+  up: '.ex p, .kd-all, .fv-say, .fv > .bt, .st h3, .st p, .nw > .bt, .gf h3, .gf p, .gf .bt, .gr, .gr-b a, .hr, .hr-days button, .hr-say, .fu-tabs button, .fu-near, .foot-logo, .foot-line, .foot-l a, .one, .pi-item, .shop, .nb',
   pop: '.kd a, .wy p, .foot-s a, .pi-cat img, .cu-pick button',
-  zoom: '.fv-ring, .wy-box, .ig > img, .st-man, .gf > img',
+  zoom: '.fv-ring, .wy-box, .st-man, .gf > img',
   open: '.nw-pic, .mk img',
   side: '.gr li',
   row: '.fu-row',
-  wipe: '.bg-kadai, .foot-pat, .sd-strip img',
+  hills: '.foot-hills',
+  wipe: '.bg-kadai, .sd-strip img',
 }
 
 export default function Motion() {

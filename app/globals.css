@@ -310,9 +310,6 @@ html:not(.flip) .pc-logo .l-ink{display:none}
 .foot-line{margin-top:calc(15*var(--u))!important;font:500 calc(19*var(--u)) var(--serif);color:var(--red)}
 .foot-l{display:flex;justify-content:center;gap:calc(26*var(--u));margin-top:calc(26*var(--u));font-size:calc(15.5*var(--u))}
 .foot-l a{padding:calc(8*var(--u)) 0}
-.foot-s{display:flex;justify-content:center;gap:calc(16*var(--u));margin-top:calc(16*var(--u))}
-.foot-s a{display:grid;place-items:center;width:calc(46*var(--u));height:calc(46*var(--u));border-radius:50%;background:#f8f3e9;box-shadow:0 calc(1*var(--u)) calc(3*var(--u)) rgb(28 18 16/.14),0 calc(5*var(--u)) calc(14*var(--u)) rgb(28 18 16/.1)}
-.foot-s :is(svg,img){width:calc(24*var(--u));height:calc(24*var(--u))}
 .one{display:inline-flex;align-items:center;gap:calc(7*var(--u));height:calc(38*var(--u));margin-top:calc(12*var(--u));font-size:calc(13*var(--u));color:var(--ink)!important}
 .one img{width:auto;height:calc(17*var(--u))}
 .ph-top{position:fixed;z-index:40;right:max(calc(16*var(--u)),calc(50vw - 204px));bottom:calc(22*var(--u));opacity:0;pointer-events:none;transition:opacity .2s ease}
@@ -482,10 +479,10 @@ html:not(.flip) .pc-logo .l-ink{display:none}
 /* opening: the logo builds itself, sweets jump out of the kadai, it flies to its place on the card and stays */
 .pl{position:fixed;inset:0;z-index:9999;touch-action:none;animation:pl-gone .01s linear 2.8s forwards}
 .pl-ground{position:absolute;inset:0;background:var(--red);clip-path:circle(150vmax at 50% 50%);animation:pl-seal .7s cubic-bezier(.55,.05,.25,1) 2.05s forwards}
-@keyframes pl-seal{to{clip-path:circle(var(--end,calc(66*var(--u))) at calc(50% - calc(134*var(--u))) calc(88*var(--u)))}}
+@keyframes pl-seal{to{clip-path:circle(var(--end,calc(66*var(--u))) at calc(50% - calc(134*var(--u))) calc(104*var(--u)))}}
 .pl-x,.pl-y{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.pl-x{left:calc(50% - calc(134*var(--u)));top:calc(94.9*var(--u));--dx:calc(134*var(--u));--dy:calc(50vh - 94.9*var(--u));animation:pl-x .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards}
-@supports (height:1dvh){.pl-x{--dy:calc(50dvh - 94.9*var(--u))}}
+.pl-x{left:calc(50% - calc(134*var(--u)));top:calc(110.9*var(--u));--dx:calc(134*var(--u));--dy:calc(50vh - 110.9*var(--u));animation:pl-x .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards}
+@supports (height:1dvh){.pl-x{--dy:calc(50dvh - 110.9*var(--u))}}
 .pl-y{animation:pl-y .7s cubic-bezier(.6,-.18,.3,1) 2.05s backwards}
 .pl-logo{position:absolute;width:calc(270*var(--u));height:calc(260.4*var(--u));left:calc(-135*var(--u));top:calc(-130.2*var(--u));transform:scale(.35556);animation:pl-size .7s cubic-bezier(.55,.05,.25,1) 2.05s backwards;will-change:transform}
 .pl-logo>img:not(.pl-pop){position:absolute;inset:0;width:100%;height:100%}
@@ -563,6 +560,8 @@ html:not(.js) .ps-in{opacity:1;transform:none}
 [data-mo=side][data-go]{animation:mo-side .75s cubic-bezier(.16,1,.3,1) var(--w,0ms) backwards}
 [data-mo=row][data-go]{animation:mo-row 1s cubic-bezier(.16,1,.3,1) var(--w,0ms) backwards}
 [data-mo=wipe][data-go]{animation:mo-wipe 1.5s cubic-bezier(.45,.05,.2,1) var(--w,0ms) backwards}
+[data-mo=hills][data-go]{animation:mo-hills 1.5s cubic-bezier(.16,1,.3,1) var(--w,0ms) backwards}
+@keyframes mo-hills{from{opacity:0;transform:translateY(calc(70*var(--u)))}35%{opacity:1}}
 @keyframes mo-up{from{opacity:0;transform:translateY(calc(38*var(--u)))}}
 @keyframes mo-title{from{opacity:0;transform:translateY(calc(26*var(--u)));letter-spacing:.2em}}
 @keyframes mo-pop{from{opacity:0;transform:translateY(calc(46*var(--u))) scale(.72)}}
@@ -647,8 +646,15 @@ html:not(.js) .ps-in{opacity:1;transform:none}
 
 /* the end of the page: their own sweets as the pattern of the box */
 .foot{padding-bottom:0;overflow:visible}
-.foot .one{margin:calc(22*var(--u)) 0 calc(18*var(--u))}
-.foot-pat{height:calc(150*var(--u));margin:0 calc(-23*var(--u));background:var(--red) url(/ps/pattern.webp) 50% 0/calc(440*var(--u)) calc(150*var(--u)) repeat-x}
+.foot-logo{width:calc(168*var(--u))}
+.foot-l{gap:0;margin-top:calc(20*var(--u));font-size:calc(15*var(--u))}
+.foot-l a{padding:calc(8*var(--u)) calc(12*var(--u));line-height:1}
+.foot-l a+a{position:relative}
+.foot-l a+a::before{content:"";position:absolute;left:0;top:calc(10*var(--u));bottom:calc(8*var(--u));border-left:1px solid rgb(120 30 14/.28)}
+.foot-end{position:relative;height:calc(246*var(--u));margin:calc(14*var(--u)) calc(-23*var(--u)) 0;overflow:hidden}
+.foot-end::after{content:"";position:absolute;inset:auto 0 0;height:calc(70*var(--u));background:var(--red)}
+.foot-hills{position:absolute;left:calc(-10*var(--u));bottom:calc(69*var(--u));width:calc(460*var(--u));height:auto}
+.foot-end .one{position:absolute;z-index:1;left:50%;bottom:calc(20*var(--u));height:calc(34*var(--u));margin:0;padding:0 calc(16*var(--u));transform:translateX(-50%);border-radius:calc(99*var(--u));background:#f1e9da;white-space:nowrap}
 .bt-i .ic{width:calc(40*var(--v));height:calc(40*var(--v));margin:0}
 .fu-near{margin-top:calc(22*var(--u))}
 
@@ -720,11 +726,11 @@ html:not(.js) .ps-in{opacity:1;transform:none}
 
 /* shaadi and gifting: boxes on the edge of a cream card */
 .gf{position:relative;display:grid;justify-items:center;height:calc(404*var(--u));margin-top:calc(-4*var(--u));align-content:start;text-align:center}
-.gf-card{position:absolute;inset:calc(104*var(--u)) 0 0;background:var(--cream);-webkit-mask:url(/ps/cut-gift.svg) 0 0/100% 100% no-repeat;mask:url(/ps/cut-gift.svg) 0 0/100% 100% no-repeat}
-.gf>img{position:relative;width:calc(336*var(--u));height:auto;filter:drop-shadow(0 calc(14*var(--u)) calc(12*var(--u)) rgb(70 6 6/.32))}
-.gf h3{position:relative;margin-top:calc(10*var(--u));font:500 calc(29*var(--u))/1.15 var(--serif);color:var(--red)}
+.gf-card{position:absolute;inset:calc(104*var(--u)) 0 0;background:var(--cream);-webkit-mask:url(/ps/cut-gift-2.svg) 0 0/100% 100% no-repeat;mask:url(/ps/cut-gift-2.svg) 0 0/100% 100% no-repeat}
+.gf>img{position:relative;width:calc(336*var(--u));height:auto;filter:drop-shadow(0 calc(9*var(--u)) calc(9*var(--u)) rgb(70 6 6/.2))}
+.gf h3{position:relative;margin-top:calc(14*var(--u));font:500 calc(29*var(--u))/1.15 var(--serif);color:var(--red)}
 .gf p{position:relative;margin-top:calc(6*var(--u));font-size:calc(15.5*var(--u));color:var(--ink)}
-.gf .bt{position:absolute;left:calc(91*var(--u));bottom:calc(-26*var(--u));margin:0}
+.gf .bt{position:absolute;left:calc(91*var(--u));bottom:calc(-28*var(--u));margin:0}
 #gifting{padding-bottom:calc(26*var(--u))}
 
 /* our stores: the first thing sits right under the name */

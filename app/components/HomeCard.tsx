@@ -4,6 +4,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import Bt from './Bt'
+import Glow from './Glow'
 import Ic from './Ic'
 import { icons } from './icons'
 import Logo from './Logo'
@@ -16,13 +17,18 @@ import { ratingAll, site, waLink } from '../data/site'
 // each banner is a photo with room for a line of its own; a tap opens what it shows
 const banners = [
   { img: 'b-patisa', title: ['Kud’s own', 'Patisa'], line: '₹260 for 500 gm', href: '/menu?cat=parampara' },
-  { img: 'b-janipur', title: ['Janipur'], line: 'New store, now open', href: '#janipur' },
+  { img: 'b-janipur', title: ['Now in', 'Janipur'], line: 'Our new store is open', href: '#janipur' },
   { img: 'b-winter', title: ['Winter', 'Specials'], line: 'From ₹25 a piece', href: '/menu?cat=single' },
   { img: 'b-shaadi', title: ['Shaadi', 'Mix'], line: '₹500 a kilo', href: '/menu?cat=specials' },
   { img: 'b-besan', title: ['Besan', 'Ladoo'], line: '₹240 for 500 gm', href: '/menu?cat=besan' },
-  { img: 'b-gift', title: ['Gift', 'Boxes'], line: 'Plan yours', href: '#gifting' },
+  { img: 'b-gift', title: ['Gift', 'Boxes'], line: 'For shaadi and festivals', href: '#gifting' },
 ]
 const edge = 'M133.100 0H374A26 26 0 0 1 400 26V170A26 26 0 0 1 374 196H26A26 26 0 0 1 0 170V27.500A14 14 0 0 1 22.100 16.100A76 76 0 0 0 122.700 4.700A14 14 0 0 1 133.100 0Z'
+const doors = [
+  ['/menu', 'box', 'Pickup Order', 'btn-order'], ['/custom', 'gift', 'Custom Order', 'btn-gift'],
+  ['/stores?near=1', 'pin', 'Nearest Store', 'btn-near'], ['/reviews', 'star', 'Google Reviews', 'btn-love'],
+]
+const round = 'M16 .5H179A15.500 15.500 0 0 1 194.500 16V36A15.500 15.500 0 0 1 179 51.500H16A15.500 15.500 0 0 1 .5 36V16A15.500 15.500 0 0 1 16 .5Z'
 const rise = (i: number) => ({ '--i': i }) as CSSProperties
 
 const ln = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -41,6 +47,13 @@ export default function HomeCard() {
   const swiped = useRef(false)
   const opened = useRef(false)
   const n = banners.length
+  const card = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = card.current!
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('is-away', !e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -58,14 +71,14 @@ export default function HomeCard() {
   }
 
   return (
-    <section className="tc" aria-label="Prem Sweets">
+    <section ref={card} className="tc" aria-label="Prem Sweets">
       <div className="pc tc-id"><div className="pc-id">
-        <div className="pc-seal"><h1 className="pc-logo"><span className="sr">Prem Sweets</span><Logo ink /></h1></div>
+        <div className="pc-seal"><h1 className="pc-logo"><span className="sr">Prem Sweets</span><Logo ink="dark" /></h1></div>
         <div className="pc-say">
           <h2>Prem Sweets</h2>
           <p>Kud wale, since 1925</p>
           <div>
-            <a href="#hours" className={now?.open ? 'is-open' : undefined}>{now ? (now.open ? 'Open now' : 'Closed now') : '8 AM to 8 PM'}</a>
+            <a href="#hours" className={now?.open ? 'is-open' : undefined}>{now ? (now.open ? 'Open till 8 PM' : 'Opens at 8 AM') : '8 AM to 8 PM'}</a>
             <a href="#reviews">{icons.google}{ratingAll.toFixed(1)}{icons.star}</a>
           </div>
         </div>
@@ -109,17 +122,20 @@ export default function HomeCard() {
       </div>
 
       <nav className="tc-do pc-rise" style={rise(2)} aria-label="Order and visit">
-        <Link href="/menu">{art.box}Pickup Order</Link>
-        <Link href="/custom">{art.gift}Custom Order</Link>
-        <Link href="/stores?near=1">{art.pin}Nearest Store</Link>
-        <Link href="/reviews">{art.star}Google Reviews</Link>
+        {doors.map(([href, icon, name, img], k) => (
+          <Link key={name} href={href}>
+            <i style={{ WebkitMaskImage: `url(/ps/${img}.webp)`, maskImage: `url(/ps/${img}.webp)` }} />
+            {art[icon]}<b>{name}</b>
+            <Glow d={round} w={195} h={52} k={k} />
+          </Link>
+        ))}
       </nav>
 
       <MenuMould />
 
       <nav className="tc-talk pc-rise" style={rise(4)} aria-label="Talk to us">
-        <Bt w={196} href={waLink('Namaste Prem Sweets, ')} icon={icons.whatsapp}>WhatsApp</Bt>
-        <Bt w={196} side="r" href={`tel:+${site.phones[0].e164}`} icon={<Ic n="phone" />}>Call Now</Bt>
+        <Bt w={196} glow={1} href={waLink('Namaste Prem Sweets, ')} icon={icons.whatsapp}>WhatsApp</Bt>
+        <Bt w={196} glow={3} side="r" href={`tel:+${site.phones[0].e164}`} icon={<Ic n="phone" />}>Call Now</Bt>
       </nav>
       {copied && <p className="pc-toast" role="status">Link copied</p>}
     </section>

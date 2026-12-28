@@ -1,14 +1,15 @@
 /* The main card on its 440 frame, in Prem Sweets' red and raw cotton */
-.tc{--cot:#f3e8d5;--low:#b01c0c;position:relative;isolation:isolate;width:calc(440*var(--u));height:calc(772*var(--u));margin:0 auto;background:var(--red);color:var(--cot);font:400 calc(12*var(--u))/1.25 var(--text)}
+.tc{--cot:#f3e8d5;--low:#a3190b;position:relative;isolation:isolate;width:calc(440*var(--u));height:calc(808*var(--u));margin:0 auto;background:var(--red);color:var(--cot);font:400 calc(12*var(--u))/1.25 var(--text)}
 .tc img{display:block}
 .tc a,.tc button{color:inherit;-webkit-tap-highlight-color:transparent}
+.tc .tc-id .pc-say a{padding:0 calc(12*var(--u))}
 .js:not(.no-open) .tc{--wait:2.2s}
 /* the logo and the name, as they always were */
-.tc .tc-id{position:absolute;z-index:2;left:0;top:calc(9*var(--u));width:calc(440*var(--u));margin:0;padding:0;border-radius:0;background:none}
+.tc .tc-id{position:absolute;z-index:2;left:0;top:calc(23*var(--u));width:calc(440*var(--u));margin:0;padding:0;border-radius:0;background:none}
 .tc-id .pc-id{margin-right:0}
-.tc-id .pc-seal{top:calc(7*var(--u))}
+.tc-id .pc-seal{top:calc(9*var(--u))}
 /* the banner: its top edge is cut to the round of the logo, and a fine line follows it */
-.tc-top{position:absolute;left:calc(20*var(--u));top:calc(134*var(--u));width:calc(400*var(--u));height:calc(196*var(--u))}
+.tc-top{position:absolute;left:calc(20*var(--u));top:calc(150*var(--u));width:calc(400*var(--u));height:calc(196*var(--u))}
 .tc-hero{position:absolute;inset:0;overflow:hidden;background:#4a0a10;-webkit-mask:url(/ps/cut-top.svg) 0 0/100% 100% no-repeat;mask:url(/ps/cut-top.svg) 0 0/100% 100% no-repeat;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .tc-hero .bn>span{left:calc(22*var(--u));justify-content:flex-end;padding:0 0 calc(19*var(--u))}
 .tc-hero .bn b{font-size:calc(30*var(--u))}
@@ -19,18 +20,27 @@
 .tc-dots button::before{content:"";display:block;width:calc(6*var(--u));height:calc(6*var(--u));border-radius:calc(9*var(--u));background:#f8f3e9;opacity:.55;transition:width .35s ease,opacity .35s ease}
 .tc-dots .is-on::before{width:calc(20*var(--u));opacity:1}
 /* the buttons */
-.tc-do{position:absolute;left:calc(20*var(--u));top:calc(344*var(--u));display:grid;grid-template-columns:calc(196*var(--u)) calc(196*var(--u));gap:calc(8*var(--u))}
-.tc-do a{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));height:calc(48*var(--u));border-radius:calc(14*var(--u));background:linear-gradient(90deg,var(--low) 6%,var(--red) 94.6%);box-shadow:calc(5*var(--u)) calc(7*var(--u)) calc(12*var(--u)) rgb(90 8 0/.18);font-size:calc(15*var(--u));font-weight:500;transition:transform .15s ease}
+.tc-do{position:absolute;left:calc(20*var(--u));top:calc(362*var(--u));display:grid;grid-template-columns:calc(195*var(--u)) calc(195*var(--u));gap:calc(10*var(--u))}
+.tc-do a{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(10*var(--u));height:calc(52*var(--u));border-radius:calc(16*var(--u));background:linear-gradient(100deg,rgb(244 236 222/.03),rgb(244 236 222/.1)),var(--low);color:#fbf4e6;font-size:calc(16*var(--u));font-weight:500;letter-spacing:.005em;transition:transform .15s ease}
 .tc-do a:active{transform:scale(.97)}
-.tc-do svg{width:calc(23*var(--u));height:calc(23*var(--u))}
-.tc-do a::before{content:"";position:absolute;z-index:1;inset:0;padding:1px;border-radius:inherit;background:linear-gradient(157deg,#fbf3e2 2%,rgb(251 243 226/.3) 45%,rgb(251 243 226/.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.tc-do svg{position:relative;width:calc(24*var(--u));height:calc(24*var(--u))}
+.tc-do b{position:relative;font-weight:500}
+.tc-do i{position:absolute;right:0;top:0;width:calc(125*var(--u));height:calc(52*var(--u));border-radius:0 calc(16*var(--u)) calc(16*var(--u)) 0;background:linear-gradient(270deg,rgb(244 236 222/.36),rgb(244 236 222/.05) 62%,rgb(244 236 222/0) 85%);-webkit-mask:50% 50%/cover no-repeat;mask:50% 50%/cover no-repeat}
+/* one soft light keeps turning around every outline, slow and even */
+@property --ba{syntax:"<angle>";inherits:false;initial-value:0deg}
+.glow{position:absolute;inset:0;pointer-events:none;background:conic-gradient(from var(--ba),rgb(251 243 226/.3) 0deg,#fffaf0 40deg,rgb(251 243 226/.3) 110deg,rgb(251 243 226/.3) 360deg);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:turn-light 9s linear infinite}
+@keyframes turn-light{to{--ba:360deg}}
+.tc.is-away .glow{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}}
 /* The Menu and the stores, moulded into each other */
-.mm{--m0:#b01c0c;--m1:#df2d1b;position:absolute;left:calc(20*var(--u));top:calc(460*var(--u));width:calc(400*var(--u));height:calc(220*var(--u))}
+.mm{position:absolute;left:calc(20*var(--u));top:calc(492*var(--u));width:calc(400*var(--u));height:calc(220*var(--u))}
 .mm>div{position:absolute;left:0;width:100%;height:calc(132*var(--u));pointer-events:none;transition:transform .2s ease}
 .mm>div:has(a:active){transform:scale(.985)}
 .mm-a{top:0}
 .mm-b{bottom:0}
-.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(calc(4*var(--u)) calc(6*var(--u)) calc(7*var(--u)) rgb(90 8 0/.15))}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mm-tray{position:absolute;inset:0;-webkit-mask:url(/ps/mould-2a.svg) 0 0/100% 100% no-repeat;mask:url(/ps/mould-2a.svg) 0 0/100% 100% no-repeat}
+.mm-tray::before{content:"";position:absolute;right:0;top:calc(-12*var(--u));width:calc(236*var(--u));height:calc(156*var(--u));background:linear-gradient(270deg,rgb(244 236 222/.66) 30%,rgb(244 236 222/0) 96%);-webkit-mask:url(/ps/menu-ink-1.webp) 50% 50%/cover no-repeat;mask:url(/ps/menu-ink-1.webp) 50% 50%/cover no-repeat}
 .mm span{position:absolute;right:calc(17*var(--u));top:calc(8*var(--u));width:calc(156*var(--u));height:calc(116*var(--u))}
 .mm span img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:sepia(.2) drop-shadow(0 calc(6*var(--u)) calc(5*var(--u)) rgb(80 6 0/.4));opacity:0;transform:translateY(calc(10*var(--u))) scale(.95);transition:opacity .3s ease,transform .3s ease}
 .mm span .is-on{opacity:1;transform:none;transition:opacity .6s ease .26s,transform .9s cubic-bezier(.16,1,.3,1) .26s}
@@ -46,9 +56,8 @@
 .tc-quick button{display:grid;place-items:center;width:calc(36*var(--u));height:calc(36*var(--u));padding:0;border:1px solid rgb(248 238 218/.5);border-radius:50%;background:rgb(74 10 16/.72);cursor:pointer}
 .tc-quick svg{width:calc(18*var(--u));height:calc(18*var(--u))}
 /* WhatsApp and Call Now: the cut button, made like the others in red with a cotton line */
-.tc-talk{position:absolute;left:calc(20*var(--u));top:calc(696*var(--u));display:flex;gap:calc(8*var(--u));width:calc(400*var(--u))}
-.tc-talk .bt{--s1:var(--low);--s2:var(--red);--t:#f3e8d5;--d:#f1e9da;--ic:#c4200f}
-.tc-talk .bt .bt-s{filter:drop-shadow(calc(4*var(--u)) calc(6*var(--u)) calc(7*var(--u)) rgb(90 8 0/.15))}
-.tc-talk .bt .bt-s path{stroke:rgb(251 243 226/.62);stroke-width:1}
-.tc-talk .bt b{font:500 calc(15.5*var(--u))/1 var(--text)}
+.tc-talk{position:absolute;left:calc(20*var(--u));top:calc(728*var(--u));display:flex;gap:calc(8*var(--u));width:calc(400*var(--u))}
+.tc-talk .bt{--s1:var(--low);--s2:var(--low);--t:#fbf4e6;--d:#f1e9da;--ic:#c4200f}
+.tc-talk .bt .bt-s>path{stroke:none}
+.tc-talk .bt b{font:500 calc(16*var(--u))/1 var(--text)}
 .tc-talk .bt-i svg{width:calc(27*var(--u));height:calc(27*var(--u))}
